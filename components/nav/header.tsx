@@ -7,12 +7,13 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/nav/theme-toggle";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/brand/logo";
+import { NEXUS_PROFILE } from "@/lib/mods";
 
 const NAV = [
-  { label: "Projekte", href: "/work" },
-  { label: "Pakete", href: "/pakete" },
-  { label: "Services", href: "/#services" },
-  { label: "Über mich", href: "/#about" },
+  { label: "PC Store Together", href: "/#pc-store-together" },
+  { label: "TCG Card Shop", href: "/#tcg-card-shop-simulator" },
+  { label: "Schedule I", href: "/#schedule-i" },
+  { label: "Bug reports", href: "/berichte" },
 ];
 
 export function Header() {
@@ -27,6 +28,7 @@ export function Header() {
 
   return (
     <motion.header
+      lang="en"
       initial={{ y: -32, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
@@ -41,7 +43,7 @@ export function Header() {
         <Link
           href="/"
           className="flex items-center gap-2 transition-opacity hover:opacity-80"
-          aria-label="Tikiz · Startseite"
+          aria-label="Tikiz · Home"
         >
           <Logo className="h-7 w-auto" />
         </Link>
@@ -60,8 +62,15 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <ButtonLink href="/anfrage" size="sm" variant="primary" withArrow>
-            Projekt starten
+          <ButtonLink
+            href={NEXUS_PROFILE}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="sm"
+            variant="primary"
+            withArrow
+          >
+            Nexus
           </ButtonLink>
         </div>
       </div>

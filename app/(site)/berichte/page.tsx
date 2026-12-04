@@ -33,8 +33,13 @@ export default function BerichtePage() {
         <h3>What is sent</h3>
         <ul>
           <li>The version of the mod and of the game, and your game language.</li>
+          <li>Your operating system and screen resolution, and the versions of Unity and BepInEx.</li>
           <li>The list of loaded mods.</li>
           <li>The settings of the Tikiz mods.</li>
+          <li>
+            For some mods also the in-game state that caused the problem, for example the parts of a
+            PC on the workbench.
+          </li>
           <li>The last 3,000 lines of the BepInEx log file.</li>
         </ul>
         <p>
@@ -92,8 +97,13 @@ export default function BerichtePage() {
         <h3>Was gesendet wird</h3>
         <ul>
           <li>Die Version der Mod und des Spiels sowie deine Spielsprache.</li>
+          <li>Dein Betriebssystem und deine Bildschirmauflösung sowie die Versionen von Unity und BepInEx.</li>
           <li>Die Liste der geladenen Mods.</li>
           <li>Die Einstellungen der Tikiz-Mods.</li>
+          <li>
+            Bei manchen Mods auch der Spielzustand, der das Problem ausgelöst hat, zum Beispiel die
+            Teile eines PCs auf der Werkbank.
+          </li>
           <li>Die letzten 3.000 Zeilen der BepInEx-Logdatei.</li>
         </ul>
         <p>

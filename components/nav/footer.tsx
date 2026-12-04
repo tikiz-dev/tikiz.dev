@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui/container";
-import { SITE } from "@/lib/utils";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-32 border-t border-white/5 pt-20 pb-10 overflow-hidden">
+    <footer lang="en" className="relative mt-32 border-t border-white/5 pt-20 pb-10 overflow-hidden">
       {/* Soft glow at top */}
       <div
         aria-hidden
@@ -21,37 +20,27 @@ export function Footer() {
           <div className="space-y-5">
             <Logo className="h-7 w-auto" />
             <p className="max-w-sm text-sm text-[color:var(--color-text-muted)]">
-              Freelance-Webentwicklung mit Sitz in Hameln. Moderne
-              Marken-Websites und Web-Apps mit Next.js, TypeScript und
-              durchdachter Typografie.
+              Free mods for PC Store Together, TCG Card Shop Simulator and
+              Schedule I. On Nexus Mods as MematiX.
             </p>
-            <a
-              href={`mailto:${SITE.email}`}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[color:var(--color-text)] hover:text-[color:var(--color-brand-300)] transition-colors"
-            >
-              <Mail className="size-4" />
-              {SITE.email}
-            </a>
           </div>
 
-          <FooterColumn title="Seiten">
-            <FooterLink href="/">Start</FooterLink>
-            <FooterLink href="/work">Projekte</FooterLink>
-            <FooterLink href="/#services">Services</FooterLink>
-            <FooterLink href="/#about">Über mich</FooterLink>
-            <FooterLink href="/#contact">Kontakt</FooterLink>
+          <FooterColumn title="Mods">
+            <FooterLink href="/#pc-store-together">PC Store Together</FooterLink>
+            <FooterLink href="/#tcg-card-shop-simulator">TCG Card Shop Simulator</FooterLink>
+            <FooterLink href="/#schedule-i">Schedule I</FooterLink>
+          </FooterColumn>
+
+          <FooterColumn title="Help">
+            <FooterLink href="/berichte">Bug reports</FooterLink>
+            <FooterLink href="https://www.nexusmods.com/profile/MematiX" external>
+              Nexus Mods
+            </FooterLink>
           </FooterColumn>
 
           <FooterColumn title="Rechtliches">
             <FooterLink href="/impressum">Impressum</FooterLink>
             <FooterLink href="/datenschutz">Datenschutz</FooterLink>
-          </FooterColumn>
-
-          <FooterColumn title="Sprachen">
-            <FooterLink href="/">Deutsch</FooterLink>
-            <FooterLink href="/en" external>
-              English
-            </FooterLink>
           </FooterColumn>
         </div>
 
@@ -64,9 +53,9 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/5 pt-8 text-xs text-[color:var(--color-text-subtle)] md:flex-row md:items-center">
-          <p>© {year} Tikiz · Webentwicklung. Alle Rechte vorbehalten.</p>
+          <p>© {year} Tikiz. Not affiliated with the game developers.</p>
           <p className="font-mono">
-            Gebaut mit Next.js 16, React 19, Tailwind v4 & Motion.
+            tikiz.dev
           </p>
         </div>
       </Container>

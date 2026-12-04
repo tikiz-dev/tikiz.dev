@@ -109,9 +109,11 @@ export default function DatenschutzPage() {
         <a href="/berichte">tikiz.dev/berichte</a>.
       </p>
       <p>
-        <strong>Verarbeitete Daten:</strong> Versionen von Mod und Spiel,
-        Spielsprache, Liste der geladenen Mods, Einstellungen der Tikiz-Mods
-        und die letzten 3.000 Zeilen der BepInEx-Logdatei. Windows-Benutzername,
+        <strong>Verarbeitete Daten:</strong> Versionen von Mod, Spiel, Unity
+        und BepInEx, Spielsprache, Betriebssystem, Bildschirmauflösung, Liste
+        der geladenen Mods, Einstellungen der Tikiz-Mods, bei manchen Mods der
+        Spielzustand, der das Problem ausgelöst hat, und die letzten 3.000
+        Zeilen der BepInEx-Logdatei. Windows-Benutzername,
         Rechnername und Pfad des Benutzerordners ersetzt die Mod vor dem Senden
         durch einen Platzhalter. Die Logdatei kann dennoch weitere Angaben
         enthalten, etwa Ordnernamen.

@@ -11,12 +11,12 @@ export function cn(...inputs: ClassValue[]) {
 
 export const SITE = {
   name: "Tikiz",
-  tagline: "Websites, die mehr können.",
-  taglineEn: "Websites that do more.",
+  tagline: "Mods für PC-Spiele",
+  taglineEn: "Mods for PC games",
   description:
-    "Freelance-Webentwicklung mit Next.js, TypeScript und modernem UI. Spezialisiert auf performante, animierte Marken-Websites und maßgeschneiderte Web-Apps.",
+    "Kostenlose Mods von Tikiz für PC Store Together, TCG Card Shop Simulator und Schedule I. Auf Nexus Mods als MematiX.",
   descriptionEn:
-    "Freelance web development with Next.js, TypeScript and modern UI. Specialized in performant, animated brand websites and custom web apps.",
+    "Free mods by Tikiz for PC Store Together, TCG Card Shop Simulator and Schedule I. On Nexus Mods as MematiX.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://tikiz.dev",
   /**
    * Until a real mailbox for tikiz.dev is set up (Mailbox.org, Cloudflare
