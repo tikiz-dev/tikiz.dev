@@ -4,7 +4,7 @@ import { COMPANY, SITE } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Impressum",
-  description: `Anbieterkennzeichnung gemäß § 5 TMG für ${SITE.url}.`,
+  description: `Anbieterkennzeichnung gemäß § 5 DDG für ${SITE.url}.`,
   alternates: { canonical: "/impressum" },
   robots: { index: true, follow: true },
 };
@@ -14,9 +14,9 @@ export default function ImpressumPage() {
     <LegalShell
       eyebrow="Rechtliches"
       title="Impressum"
-      lastUpdated="April 2026"
+      lastUpdated="Dezember 2026"
     >
-      <h2>Anbieter</h2>
+      <h2>Angaben gemäß § 5 DDG</h2>
       <p>
         {COMPANY.legalName}
         <br />
@@ -80,9 +80,9 @@ export default function ImpressumPage() {
 
       <h2>Haftung für Inhalte</h2>
       <p>
-        Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte
-        auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach
-        §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet,
+        Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen
+        Gesetzen verantwortlich. Nach Art. 8 des Digital Services Act (DSA)
+        sind wir als Anbieter digitaler Dienste jedoch nicht verpflichtet,
         übermittelte oder gespeicherte fremde Informationen zu überwachen oder
         nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
         hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von
