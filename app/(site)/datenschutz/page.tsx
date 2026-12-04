@@ -14,7 +14,7 @@ export default function DatenschutzPage() {
     <LegalShell
       eyebrow="Rechtliches"
       title="Datenschutzerklärung"
-      lastUpdated="April 2026"
+      lastUpdated="Dezember 2026"
     >
       <h2>1. Verantwortlicher</h2>
       <p>
@@ -101,7 +101,42 @@ export default function DatenschutzPage() {
         Aufbewahrungspflichten entgegenstehen.
       </p>
 
-      <h2>6. Cookies und Tracking</h2>
+      <h2>6. Fehlerberichte aus den Tikiz-Mods</h2>
+      <p>
+        Spieler der Tikiz-Mods können über die Schaltfläche „Problem melden“
+        einen Fehlerbericht an <code>tikiz.dev/api/report</code> senden. Das
+        geschieht nur nach einem Klick des Spielers. Erläuterung für Spieler:{" "}
+        <a href="/berichte">tikiz.dev/berichte</a>.
+      </p>
+      <p>
+        <strong>Verarbeitete Daten:</strong> Versionen von Mod und Spiel,
+        Spielsprache, Liste der geladenen Mods, Einstellungen der Tikiz-Mods
+        und die letzten 3.000 Zeilen der BepInEx-Logdatei. Windows-Benutzername,
+        Rechnername und Pfad des Benutzerordners ersetzt die Mod vor dem Senden
+        durch einen Platzhalter. Die Logdatei kann dennoch weitere Angaben
+        enthalten, etwa Ordnernamen.
+      </p>
+      <p>
+        <strong>Zweck und Rechtsgrundlage:</strong> Auffinden und Beheben von
+        Fehlern in den Mods auf Wunsch des Spielers, Art. 6 Abs. 1 lit. f DSGVO
+        (berechtigtes Interesse an funktionierender Software).
+      </p>
+      <p>
+        <strong>Speicherort und Empfänger:</strong> Die Berichte liegen in einem
+        privaten, nicht öffentlich abrufbaren Repository bei GitHub, Inc.
+        (USA). Zur Auswertung nutzen wir den KI-Assistenten Claude der
+        Anthropic PBC (USA). Zum Schutz vor Missbrauch (höchstens 5 Berichte je
+        Stunde) wird die IP-Adresse unkenntlich gemacht (Hashwert) für eine
+        Stunde beim Dienst Upstash, Inc. gezählt und nicht mit dem Bericht
+        gespeichert.
+      </p>
+      <p>
+        <strong>Speicherdauer:</strong> Jeder Bericht wird nach 90 Tagen
+        automatisch gelöscht. Auf Wunsch löschen wir früher. Dazu genügt die
+        Angabe des Codes, den der Spieler nach dem Senden erhält.
+      </p>
+
+      <h2>7. Cookies und Tracking</h2>
       <p>
         Diese Website setzt keine Tracking-Cookies und keine Drittanbieter-
         Analyse-Tools (z.B. Google Analytics, Facebook Pixel) ein. Es werden
@@ -110,7 +145,7 @@ export default function DatenschutzPage() {
         hierfür nicht erforderlich.
       </p>
 
-      <h2>7. Schriftarten (Fonts)</h2>
+      <h2>8. Schriftarten (Fonts)</h2>
       <p>
         Diese Website verwendet selbst-gehostete Schriftarten. Es findet keine
         Verbindung zu externen Font-Servern (z.B. Google Fonts) statt. Ihre
@@ -118,7 +153,7 @@ export default function DatenschutzPage() {
         übertragen.
       </p>
 
-      <h2>8. Ihre Rechte als betroffene Person</h2>
+      <h2>9. Ihre Rechte als betroffene Person</h2>
       <p>
         Sie haben gegenüber uns folgende Rechte hinsichtlich der Sie
         betreffenden personenbezogenen Daten:
@@ -137,7 +172,7 @@ export default function DatenschutzPage() {
         <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
       </p>
 
-      <h2>9. Beschwerderecht bei der Aufsichtsbehörde</h2>
+      <h2>10. Beschwerderecht bei der Aufsichtsbehörde</h2>
       <p>
         Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über
         die Verarbeitung Ihrer personenbezogenen Daten zu beschweren. Zuständig
@@ -145,9 +180,9 @@ export default function DatenschutzPage() {
         Prinzenstraße 5, 30159 Hannover.
       </p>
 
-      <h2>10. Aktualität dieser Datenschutzerklärung</h2>
+      <h2>11. Aktualität dieser Datenschutzerklärung</h2>
       <p>
-        Diese Datenschutzerklärung ist aktuell gültig und hat den Stand April
+        Diese Datenschutzerklärung ist aktuell gültig und hat den Stand Dezember
         2026. Durch die Weiterentwicklung der Website und der dort angebotenen
         Inhalte oder aufgrund geänderter gesetzlicher beziehungsweise
         behördlicher Vorgaben kann es notwendig werden, diese
