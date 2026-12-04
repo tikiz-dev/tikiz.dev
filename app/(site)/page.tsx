@@ -66,13 +66,19 @@ export default function Home() {
           <ScrollReveal className="grid gap-10 rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-12 md:grid-cols-[1.2fr_1fr]">
             <div>
               <p className="eyebrow">Something broken?</p>
-              <h2 className="display-3 mt-4">Tell us on Nexus. Soon right from the game.</h2>
+              <h2 className="display-3 mt-4">Report it right from the game.</h2>
               <p className="mt-5 max-w-xl text-[color:var(--color-text-muted)]">
-                The fastest way is a comment on the mod&apos;s Nexus page. With the next updates the
-                mods get a{" "}
-                <strong className="text-[color:var(--color-text)]">Report a problem</strong> button:
-                it sends us a bug report and shows you a short code. Write that code in your
-                comment, and we know which report is yours.
+                In the PC Store Together mods, open{" "}
+                <strong className="text-[color:var(--color-text)]">
+                  Settings › Tikiz-Mods › Report a problem
+                </strong>{" "}
+                and click the mod that has the problem. The mod sends us a bug report, shows you a
+                short code and opens its Nexus page. The code is already in your clipboard: paste it
+                into your comment, and we know which report is yours.
+              </p>
+              <p className="mt-3 max-w-xl text-sm text-[color:var(--color-text-subtle)]">
+                TCG Card Shop Simulator and Schedule I: please leave a comment on the mod&apos;s Nexus
+                page.
               </p>
             </div>
             <div className="flex flex-col justify-end gap-3">

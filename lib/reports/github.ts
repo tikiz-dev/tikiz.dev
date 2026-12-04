@@ -1,5 +1,5 @@
 import { DEFAULT_REPORTS_REPO, GITHUB_TIMEOUT_MS } from "./config";
-import { randomCode } from "./code";
+import { reportCode } from "./code";
 import type { ReportMeta } from "./validate";
 
 /**
@@ -120,7 +120,7 @@ export async function storeReport(
   receivedAt: Date = new Date(),
 ): Promise<string> {
   for (let attempt = 0; attempt < 3; attempt++) {
-    const code = randomCode();
+    const code = reportCode();
     const content = buildReportFile(code, meta, text, receivedAt, userAgent);
     const blob = await gh<{ sha: string }>(cfg, "/git/blobs", {
       content: Buffer.from(content, "utf-8").toString("base64"),

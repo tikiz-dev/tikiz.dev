@@ -23,6 +23,14 @@ export function testCode(): string {
   return "T" + randomCode(CODE_LENGTH - 1);
 }
 
+/** Codes für echte Berichte beginnen nie mit „T“ (das Erkennungszeichen der Testcodes). */
+export function reportCode(): string {
+  for (;;) {
+    const code = randomCode();
+    if (code[0] !== "T") return code;
+  }
+}
+
 export function isValidCode(code: string): boolean {
   if (code.length !== CODE_LENGTH) return false;
   return [...code].every((c) => CODE_ALPHABET.includes(c));
