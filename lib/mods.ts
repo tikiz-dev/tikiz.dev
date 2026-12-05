@@ -1,5 +1,5 @@
 /**
- * Die Tikiz-Mods. Quelle: READMEs der Mod-Repos (Stand 04.12.2026).
+ * Die Tikiz-Mods. Quelle: READMEs der Mod-Repos (Stand 05.12.2026).
  * Neue Version oder neue Mod: hier eintragen, sonst ist nichts zu ändern.
  */
 
@@ -38,17 +38,18 @@ export const GAMES: Game[] = [
     repo: "https://github.com/tikiz-dev/tikiz-mods-pc-store-together",
     mods: [
       { name: "Bench Autopilot", version: "1.4.0.0", nexusId: 18, summary: "Builds, rebuilds and repairs PCs on your workbench with one key press, down to the system install and the stress test." },
-      { name: "Branch Manager", version: "1.4.0.0", nexusId: 20, summary: "An employee to hire: accepts repair jobs, buys trade-in PCs with haggling, orders parts and stock, and always leaves your cash buffer." },
+      { name: "Branch Manager", version: "1.4.0.2", nexusId: 20, summary: "An employee to hire: accepts repair jobs, buys trade-in PCs with haggling, orders parts and stock, and always leaves your cash buffer." },
       { name: "Stock Manager", version: "1.4.0.0", nexusId: 19, summary: "A new app on the shop computer: best sellers, reorder list, price help and lost sales." },
       { name: "Auto Day", version: "1.4.0.0", nexusId: 22, summary: "Opens the shop in the morning, ends the day after the last customer, and changes the speed of the clock." },
-      { name: "Smart Helpers", version: "1.4.0.0", nexusId: 31, summary: "Rules for your stock helpers: they pick up single items and opened cartons, and you decide how they use the storage racks." },
-      { name: "Tablet", version: "1.4.0.0", nexusId: 32, summary: "The shop computer from anywhere: one key opens it wherever you stand." },
+      { name: "Smart Helpers", version: "1.4.0.1", nexusId: 31, summary: "Rules for your stock helpers: they pack loose items into a new carton, fetch the trolley for deliveries, and you decide how they use the storage racks." },
+      { name: "Tablet", version: "1.4.0.1", nexusId: 32, summary: "The shop computer from anywhere: one key raises it as a tablet, and your shop stays visible around it." },
       { name: "Crate", version: "1.4.0.0", nexusId: 21, summary: "A carry crate for ten different items, next to your normal hotbar." },
       { name: "Screw Helper", version: "1.4.0.0", nexusId: 23, summary: "Finishes the remaining screws for you, tightens all screws, removes parts from a checklist." },
       { name: "Real Names", version: "1.4.0.0", nexusId: 24, summary: "Real brand and product names for 214 products, plus real socket names." },
       { name: "Quick Sell", version: "1.4.0.0", nexusId: 25, summary: "Two buttons in the workshop storage to sell all broken or all used parts." },
       { name: "Rack Signs", version: "1.4.0.0", nexusId: 26, summary: "Your own signs above the PC storage shelves, with text and colour." },
       { name: "Rack Fix", version: "1.4.0.0", nexusId: 30, summary: "Pick up a storage rack even when every bay is full, and cartons land in the bay you aim at." },
+      { name: "Trolley Bay", version: "1.4.0.0", nexusId: 44, summary: "Two parking bays for the trolleys: push a trolley over one and let go, and it glides into place." },
       { name: "Skip Intro", version: "1.4.0.0", nexusId: 27, summary: "Skips the 9 seconds of logos before the main menu." },
     ],
   },
