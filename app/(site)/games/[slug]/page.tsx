@@ -71,8 +71,8 @@ export default async function GamePage({ params }: Props) {
 
         {mods.length > 0 ? (
           <ul className="mt-10 divide-y divide-[color:var(--color-border)] border-y border-[color:var(--color-border)]">
-            {mods.map((mod) => (
-              <ModRow key={mod.slug} mod={mod} githubUrl={game.installUrl} />
+            {mods.map((mod, i) => (
+              <ModRow key={mod.slug} mod={mod} githubUrl={game.installUrl} eager={i < 3} />
             ))}
           </ul>
         ) : (

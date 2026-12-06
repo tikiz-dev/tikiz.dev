@@ -4,16 +4,27 @@ import { T } from "@/components/i18n/t";
 import type { ModEntry } from "@/lib/mods-data";
 
 /** Eine Mod als Zeile: Bild links, Text rechts. Links nur zu Nexus (Hauptweg) und GitHub, keine Downloads hier. */
-export function ModRow({ mod, githubUrl }: { mod: ModEntry; githubUrl?: string }) {
+export function ModRow({
+  mod,
+  githubUrl,
+  eager = false,
+}: {
+  mod: ModEntry;
+  githubUrl?: string;
+  eager?: boolean;
+}) {
   return (
-    <li className="grid gap-5 py-8 sm:grid-cols-[minmax(0,240px)_minmax(0,1fr)] sm:gap-8">
+    <li
+      className={`grid gap-5 py-8 ${mod.imageUrl ? "sm:grid-cols-[minmax(0,200px)_minmax(0,1fr)] sm:gap-8" : ""}`}
+    >
+      {mod.imageUrl && (
       <a
         href={mod.nexusUrl}
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={-1}
         aria-hidden
-        className="block overflow-hidden rounded-[6px] bg-[color:var(--color-surface-muted)]"
+        className="block overflow-hidden rounded-[6px]"
       >
         <Image
           src={mod.imageUrl}
@@ -21,10 +32,11 @@ export function ModRow({ mod, githubUrl }: { mod: ModEntry; githubUrl?: string }
           width={960}
           height={540}
           unoptimized
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
           className="aspect-video h-auto w-full object-cover"
         />
       </a>
+      )}
       <div>
         <h3 className="text-lg font-semibold text-[color:var(--color-text)]">
           {mod.name}

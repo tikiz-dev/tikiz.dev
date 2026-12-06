@@ -143,15 +143,15 @@ export default async function Home() {
 
 function GameRow({ game, mods }: { game: Game; mods: ModEntry[] }) {
   const count = mods.length || game.modCount || 0;
-  const cover = mods[0];
+  const cover = mods.find((m) => m.imageUrl);
   return (
-    <li id={game.slug} className="grid scroll-mt-20 gap-6 py-10 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-10">
-      {cover ? (
+    <li id={game.slug} className="grid scroll-mt-20 gap-6 py-10 md:grid-cols-[minmax(0,200px)_minmax(0,1fr)] md:gap-8">
+      {cover?.imageUrl ? (
         <Link
           href={`/games/${game.slug}`}
           tabIndex={-1}
           aria-hidden
-          className="block overflow-hidden rounded-[6px] bg-[color:var(--color-surface-muted)]"
+          className="block max-w-[240px] overflow-hidden rounded-[6px] md:max-w-none"
         >
           <Image
             src={cover.imageUrl}

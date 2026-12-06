@@ -16,13 +16,16 @@ const modSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]{2,40}$/),
   name: z.string().trim().min(1).max(60),
   nexusUrl: z.string().regex(/^https:\/\/www\.nexusmods\.com\/[a-z0-9]+\/mods\/\d{1,7}$/),
-  image: z.string().regex(/^images\/[a-z0-9-]{2,40}\/[a-z0-9-]{2,40}\.webp$/),
+  image: z
+    .string()
+    .regex(/^images\/[a-z0-9-]{2,40}\/[a-z0-9-]{2,40}\.webp$/)
+    .optional(),
   summaryEn: z.string().trim().min(1).max(200),
   summaryDe: z.string().trim().min(1).max(200),
   version: z.string().trim().max(20).optional(),
 });
 
-export type ModEntry = z.infer<typeof modSchema> & { imageUrl: string };
+export type ModEntry = z.infer<typeof modSchema> & { imageUrl: string | null };
 
 /** Lässt ungültige Einträge, doppelte Slugs je Spiel und Bilder anderer Spiele weg. */
 export function parseMods(data: unknown): ModEntry[] {
@@ -34,9 +37,11 @@ export function parseMods(data: unknown): ModEntry[] {
     const mod = modSchema.safeParse(entry);
     if (!mod.success) continue;
     const key = `${mod.data.game}/${mod.data.slug}`;
-    if (seen.has(key) || !mod.data.image.startsWith(`images/${mod.data.game}/`)) continue;
+    if (seen.has(key)) continue;
     seen.add(key);
-    mods.push({ ...mod.data, imageUrl: `${REPO_RAW}/${mod.data.image}` });
+    const image = mod.data.image;
+    const ownImage = image?.startsWith(`images/${mod.data.game}/`) ? image : null;
+    mods.push({ ...mod.data, imageUrl: ownImage ? `${REPO_RAW}/${ownImage}` : null });
   }
   return mods;
 }

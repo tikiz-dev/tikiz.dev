@@ -12,11 +12,11 @@ const OPTIONS: { value: Lang; label: string; name: string }[] = [
 export function LangToggle() {
   const lang = useLang();
   return (
-    <div role="group" aria-label="Sprache · Language" className="flex items-center text-sm">
+    <div role="group" aria-label="Sprache · Language" className="flex shrink-0 items-center text-[13px] sm:text-sm">
       {OPTIONS.map((o, i) => (
         <span key={o.value} className="flex items-center">
           {i > 0 && (
-            <span aria-hidden className="px-1 text-[color:var(--color-text-subtle)]">
+            <span aria-hidden className="px-0.5 text-[color:var(--color-text-subtle)]">
               |
             </span>
           )}
