@@ -15,7 +15,7 @@
 export type ReportKind = "bug" | "suggestion";
 
 export function parseReportKind(text: string): ReportKind {
-  const firstLine = text.replace(/^﻿/, "").split(/\r?\n/, 1)[0] ?? "";
+  const firstLine = text.replace(/^\uFEFF/, "").split(/\r?\n/, 1)[0] ?? "";
   const match = /^Type:\s*(Bug|Suggestion)\s*$/i.exec(firstLine);
   return match?.[1].toLowerCase() === "suggestion" ? "suggestion" : "bug";
 }
