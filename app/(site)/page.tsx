@@ -40,8 +40,8 @@ export default async function Home() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[color:var(--color-text-muted)]">
             <T
-              en={`Each mod does one thing. Install the ones you want and leave out the rest. Every mod has English and German text. ${modCount} mods so far, all free, all on Nexus Mods.`}
-              de={`Jede Mod macht genau eine Sache. Nimm die, die du willst, den Rest lässt du weg. Jede Mod hat englische und deutsche Texte. Bisher ${modCount} Mods, alle kostenlos, alle auf Nexus Mods.`}
+              en={`Each mod does one thing. Install the ones you want and leave out the rest. The mods speak English and German, the PC Store mods also Spanish, depending on the game language. ${modCount} mods so far, all free, all on Nexus Mods.`}
+              de={`Jede Mod macht genau eine Sache. Nimm die, die du willst, den Rest lässt du weg. Die Mods sprechen Englisch und Deutsch, die PC-Store-Mods auch Spanisch, je nach Sprache des Spiels. Bisher ${modCount} Mods, alle kostenlos, alle auf Nexus Mods.`}
             />
           </p>
           <p className="mt-6">
@@ -70,8 +70,8 @@ export default async function Home() {
           <div className="max-w-2xl border-l-2 border-[color:var(--color-brand-400)] pl-6">
             <h2 id="bugs-title" className="text-2xl font-semibold">
               <T
-                en="Found a bug? Report it from inside the game."
-                de="Fehler gefunden? Melde ihn direkt im Spiel."
+                en="Found a bug or have an idea? Tell me from inside the game."
+                de="Fehler gefunden oder eine Idee? Sag es mir direkt im Spiel."
               />
             </h2>
             <p className="mt-4 leading-relaxed text-[color:var(--color-text-muted)]">
@@ -81,10 +81,12 @@ export default async function Home() {
                     In the PC Store Together mods, open{" "}
                     <strong className="text-[color:var(--color-text)]">
                       Settings › Tikiz-Mods › Report a problem
-                    </strong>{" "}
-                    and pick the mod. The mod sends me a bug report, shows you a short code and opens
-                    its Nexus page. The code is already in your clipboard. Paste it into your
-                    comment, then I know which report is yours.
+                    </strong>
+                    . Tick the mods that are affected and click “Next”. Then choose bug or
+                    suggestion, write a title and a description and click “Send”. A name, for example
+                    your Nexus name, is optional. The report goes to me together with the log, and you
+                    see a short code. Mention it if you comment on Nexus, then I know which report is
+                    yours.
                   </>
                 }
                 de={
@@ -92,10 +94,12 @@ export default async function Home() {
                     Öffne in den PC-Store-Together-Mods{" "}
                     <strong className="text-[color:var(--color-text)]">
                       Settings › Tikiz-Mods › Report a problem
-                    </strong>{" "}
-                    und wähl die Mod. Die Mod schickt mir einen Fehlerbericht, zeigt dir einen kurzen
-                    Code und öffnet ihre Nexus-Seite. Der Code liegt schon in deiner Zwischenablage.
-                    Füg ihn in deinen Kommentar ein, dann weiß ich, welcher Bericht deiner ist.
+                    </strong>
+                    . Hak die betroffenen Mods an und klick auf „Next“. Dann wählst du Fehler oder
+                    Vorschlag, schreibst Titel und Beschreibung und klickst auf „Send“. Einen Namen,
+                    zum Beispiel deinen Nexus-Namen, gibst du nur an, wenn du willst. Der Bericht geht
+                    samt Log an mich, und du siehst einen kurzen Code. Nenn ihn, wenn du auf Nexus
+                    kommentierst, dann weiß ich, welcher Bericht deiner ist.
                   </>
                 }
               />
