@@ -1,6 +1,7 @@
 import { DEFAULT_REPORTS_REPO, GITHUB_TIMEOUT_MS } from "./config";
 import { reportCode } from "./code";
 import type { ReportMeta } from "./validate";
+import { parseReportKind, type ReportKind } from "./form";
 
 /**
  * Ablage im privaten Repository: je Bericht ein eigener Zweig `report/<CODE>` mit `report.txt`.
@@ -88,11 +89,21 @@ export function buildReportFile(
   return `${header}\n----------------------------------------\n${text}`;
 }
 
-function buildIssueBody(code: string, meta: ReportMeta, receivedAt: Date, bytes: number): string {
+const KIND_LABEL: Record<ReportKind, string> = { bug: "bug", suggestion: "suggestion" };
+const KIND_TEXT: Record<ReportKind, string> = { bug: "Fehler", suggestion: "Vorschlag" };
+
+function buildIssueBody(
+  code: string,
+  meta: ReportMeta,
+  kind: ReportKind,
+  receivedAt: Date,
+  bytes: number,
+): string {
   return [
     `| | |`,
     `|---|---|`,
     `| Code | \`${code}\` |`,
+    `| Art | ${KIND_TEXT[kind]} |`,
     `| Empfangen | ${receivedAt.toISOString()} |`,
     `| Spiel | ${meta.game} |`,
     `| Mod | ${meta.mod} |`,
@@ -119,6 +130,7 @@ export async function storeReport(
   userAgent: string,
   receivedAt: Date = new Date(),
 ): Promise<string> {
+  const kind = parseReportKind(text);
   for (let attempt = 0; attempt < 3; attempt++) {
     const code = reportCode();
     const content = buildReportFile(code, meta, text, receivedAt, userAgent);
@@ -143,7 +155,8 @@ export async function storeReport(
     try {
       await gh(cfg, "/issues", {
         title: `${code} ${meta.mod} ${meta.v}`,
-        body: buildIssueBody(code, meta, receivedAt, bytes),
+        body: buildIssueBody(code, meta, kind, receivedAt, bytes),
+        labels: [KIND_LABEL[kind]],
       });
     } catch {
       // Bericht liegt sicher ab. Ein fehlendes Issue soll den Spieler nicht um seinen Code bringen.
