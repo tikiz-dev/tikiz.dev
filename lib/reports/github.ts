@@ -1,7 +1,7 @@
 import { DEFAULT_REPORTS_REPO, GITHUB_TIMEOUT_MS } from "./config";
 import { reportCode } from "./code";
 import type { ReportMeta } from "./validate";
-import { parseReportKind, type ReportKind } from "./form";
+import { parseReportKind, parseReportMods, type ReportKind } from "./form";
 
 /**
  * Ablage im privaten Repository: je Bericht ein eigener Zweig `report/<CODE>` mit `report.txt`.
@@ -92,10 +92,11 @@ export function buildReportFile(
 const KIND_LABEL: Record<ReportKind, string> = { bug: "bug", suggestion: "suggestion" };
 const KIND_TEXT: Record<ReportKind, string> = { bug: "Fehler", suggestion: "Vorschlag" };
 
+type IssueFacts = { code: string; meta: ReportMeta; kind: ReportKind; mods: string | null };
+
 function buildIssueBody(
-  code: string,
-  meta: ReportMeta,
-  kind: ReportKind,
+  cfg: GitHubConfig,
+  { code, meta, kind, mods }: IssueFacts,
   receivedAt: Date,
   bytes: number,
 ): string {
@@ -106,13 +107,15 @@ function buildIssueBody(
     `| Art | ${KIND_TEXT[kind]} |`,
     `| Empfangen | ${receivedAt.toISOString()} |`,
     `| Spiel | ${meta.game} |`,
-    `| Mod | ${meta.mod} |`,
+    `| Mod | ${mods ?? meta.mod} |`,
     `| Mod-Version | ${meta.v} |`,
     `| Spielversion | ${meta.gv} |`,
     `| Sprache | ${meta.lang} |`,
     `| Größe | ${Math.round(bytes / 1024)} KB |`,
     ``,
-    `Bericht lesen:`,
+    `Bericht lesen: https://github.com/${cfg.repo}/blob/report/${code}/report.txt`,
+    ``,
+    `Oder im Terminal:`,
     "```",
     `gh api "repos/{owner}/{repo}/contents/report.txt?ref=report/${code}" -H "Accept: application/vnd.github.raw"`,
     "```",
@@ -131,6 +134,7 @@ export async function storeReport(
   receivedAt: Date = new Date(),
 ): Promise<string> {
   const kind = parseReportKind(text);
+  const mods = parseReportMods(text);
   for (let attempt = 0; attempt < 3; attempt++) {
     const code = reportCode();
     const content = buildReportFile(code, meta, text, receivedAt, userAgent);
@@ -154,8 +158,8 @@ export async function storeReport(
     }
     try {
       await gh(cfg, "/issues", {
-        title: `${code} ${meta.mod} ${meta.v}`,
-        body: buildIssueBody(code, meta, kind, receivedAt, bytes),
+        title: `${code} ${KIND_TEXT[kind]} · ${(mods ?? meta.mod).slice(0, 100)} ${meta.v}`,
+        body: buildIssueBody(cfg, { code, meta, kind, mods }, receivedAt, bytes),
         labels: [KIND_LABEL[kind]],
       });
     } catch {

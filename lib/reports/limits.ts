@@ -1,7 +1,7 @@
-import { DAILY_LIMIT, IP_LIMIT, IP_WINDOW_SECONDS } from "./config";
+import { DAILY_LIMIT } from "./config";
 
 /**
- * Zähler gegen Missbrauch.
+ * Tageszähler als Notbremse gegen Missbrauch. Eine Grenze je Spieler gibt es seit 06.12.2026 nicht mehr.
  * Mit Upstash Redis (Vercel Marketplace) zählt er über alle Server-Instanzen hinweg.
  * Ohne Redis zählt er im Speicher. Das reicht nur lokal und in der Vorschau.
  */
@@ -55,21 +55,6 @@ function redisCounter(url: string, token: string): Counter {
 function counter(): Counter {
   const cfg = redisConfig();
   return cfg ? redisCounter(cfg.url, cfg.token) : memoryCounter;
-}
-
-/** Macht die IP unkenntlich. Gespeichert wird nur dieser Wert, eine Stunde lang. */
-async function hashIp(ip: string): Promise<string> {
-  const salt = process.env.REPORTS_IP_SALT ?? "tikiz-reports-dev";
-  const data = new TextEncoder().encode(`${salt}:${ip}`);
-  const digest = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(digest).slice(0, 16), (b) =>
-    b.toString(16).padStart(2, "0"),
-  ).join("");
-}
-
-export async function checkIpLimit(ip: string): Promise<boolean> {
-  const count = await counter()(`reports:ip:${await hashIp(ip)}`, IP_WINDOW_SECONDS);
-  return count <= IP_LIMIT;
 }
 
 export async function checkDailyLimit(now: Date = new Date()): Promise<boolean> {

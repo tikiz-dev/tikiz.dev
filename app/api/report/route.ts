@@ -2,7 +2,7 @@ import { DAILY_LIMIT, MAX_REPORT_BYTES } from "@/lib/reports/config";
 import { readReportBody } from "@/lib/reports/body";
 import { testCode } from "@/lib/reports/code";
 import { countReportsToday, githubConfig, storeReport } from "@/lib/reports/github";
-import { checkDailyLimit, checkIpLimit, hasSharedCounter } from "@/lib/reports/limits";
+import { checkDailyLimit, hasSharedCounter } from "@/lib/reports/limits";
 import { isAcceptedContentType, parseMeta } from "@/lib/reports/validate";
 
 /**
@@ -20,24 +20,15 @@ function json(status: number, body: Record<string, unknown>): Response {
   });
 }
 
-function clientIp(req: Request): string {
-  const real = req.headers.get("x-real-ip");
-  if (real) return real.trim();
-  const forwarded = req.headers.get("x-forwarded-for");
-  return forwarded ? forwarded.split(",")[0].trim() : "unknown";
-}
-
-/** Im Livebetrieb nur ablegen, wenn Ablage und Salz eingerichtet sind. */
+/** Nur ablegen, wenn der Zugang zur Ablage eingerichtet ist. */
 function storageReady(): boolean {
-  if (!githubConfig()) return false;
-  if (process.env.VERCEL_ENV !== "production") return true;
-  return Boolean(process.env.REPORTS_IP_SALT);
+  return githubConfig() !== null;
 }
 
 /**
  * Tagesgrenze: mit Redis über den gemeinsamen Zähler, sonst über die Zahl der heutigen Issues.
- * Seit 04.12.2026 werden echte Berichte auch ohne Redis angenommen. Die Stundengrenze je IP
- * zählt dann nur je Server-Instanz und gilt deshalb nur ungefähr.
+ * Die Grenze je Spieler (5 pro Stunde) ist seit 06.12.2026 entfernt. Die IP-Adresse wird nicht
+ * mehr verwendet.
  */
 async function underDailyLimit(): Promise<boolean> {
   if (hasSharedCounter()) return checkDailyLimit();
@@ -56,14 +47,6 @@ export async function POST(req: Request): Promise<Response> {
   const declared = Number(req.headers.get("content-length") ?? "0");
   if (Number.isFinite(declared) && declared > MAX_REPORT_BYTES) {
     return json(413, { error: "report too large" });
-  }
-
-  try {
-    if (!(await checkIpLimit(clientIp(req)))) {
-      return json(429, { error: "too many reports, try again later" });
-    }
-  } catch {
-    return json(503, { error: "service unavailable" });
   }
 
   const body = await readReportBody(req.body, req.headers.get("content-encoding"));

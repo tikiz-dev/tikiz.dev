@@ -128,10 +128,8 @@ export default function DatenschutzPage() {
         <strong>Speicherort und Empfänger:</strong> Die Berichte liegen in einem
         privaten, nicht öffentlich abrufbaren Repository bei GitHub, Inc.
         (USA). Zur Auswertung nutzen wir den KI-Assistenten Claude der
-        Anthropic PBC (USA). Zum Schutz vor Missbrauch (höchstens 5 Berichte je
-        Stunde) wird die IP-Adresse unkenntlich gemacht (Hashwert) für eine
-        Stunde beim Dienst Upstash, Inc. gezählt und nicht mit dem Bericht
-        gespeichert.
+        Anthropic PBC (USA). Die IP-Adresse des Spielers wird für die Berichte
+        nicht verwendet.
       </p>
       <p>
         <strong>Speicherdauer:</strong> Jeder Bericht wird nach 90 Tagen

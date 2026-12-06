@@ -10,8 +10,6 @@ export const MAX_REPORT_BYTES = 1024 * 1024;
 export const MIN_REPORT_CHARS = 10;
 
 /** Berichte je Absender-IP innerhalb des Zeitfensters. */
-export const IP_LIMIT = 5;
-export const IP_WINDOW_SECONDS = 60 * 60;
 
 /** Berichte insgesamt je Kalendertag (UTC). */
 export const DAILY_LIMIT = 200;

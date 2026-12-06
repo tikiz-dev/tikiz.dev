@@ -70,8 +70,8 @@ export default function BerichtePage() {
 
         <h3>Protection against abuse</h3>
         <p>
-          To limit the number of reports (5 per hour), we use your IP address in scrambled form for
-          one hour. It is not stored with your report.
+          There is no limit per player, and your IP address is not used. Only the total number of
+          reports per day is capped.
         </p>
 
         <h3>Delete your report earlier</h3>
@@ -138,8 +138,8 @@ export default function BerichtePage() {
 
         <h3>Schutz vor Missbrauch</h3>
         <p>
-          Damit nicht zu viele Berichte kommen (5 pro Stunde), nutzen wir deine IP-Adresse eine
-          Stunde lang in unkenntlich gemachter Form. Sie wird nicht mit deinem Bericht gespeichert.
+          Es gibt keine Grenze je Spieler, und deine IP-Adresse wird nicht verwendet. Begrenzt ist
+          nur die Gesamtzahl der Berichte pro Tag.
         </p>
 
         <h3>Bericht früher löschen</h3>

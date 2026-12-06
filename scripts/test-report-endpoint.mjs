@@ -49,10 +49,11 @@ await check("Testmodus gzip", await post(`game=test&${params}`, gzipSync(sample)
 await check("gzip zu groß entpackt", await post(`game=test&${params}`, gzipSync("y".repeat(2 * 1024 * 1024)), { "Content-Encoding": "gzip" }), 413);
 
 const sameIp = "203.0.113.77";
-for (let i = 1; i <= 5; i++) await check(`Stundengrenze ${i}/5`, await post(`game=test&${params}`, sample, {}, sameIp), 200);
-await check("Stundengrenze 6. Bericht", await post(`game=test&${params}`, sample, {}, sameIp), 429);
+for (let i = 1; i <= 7; i++) await check(`viele Berichte hintereinander ${i}/7`, await post(`game=test&${params}`, sample, {}, sameIp), 200);
 
-await check("echter Bericht ohne Ablage", await post(`game=pcstore&${params}`, sample), 503);
+// Legt mit eingerichteter Ablage einen echten Bericht an. Deshalb nur prüfen, wenn keine Ablage da ist.
+const health = await (await fetch(`${BASE}/api/report/health`)).json().catch(() => ({}));
+if (!health.storage) await check("echter Bericht ohne Ablage", await post(`game=pcstore&${params}`, sample), 503);
 await check("Statusabfrage", await fetch(`${BASE}/api/report/health`), 200, (d) => typeof d?.ok === "boolean");
 
 console.log(failed ? `\n${failed} Fall/Fälle fehlgeschlagen` : "\nAlle Fälle bestanden");
