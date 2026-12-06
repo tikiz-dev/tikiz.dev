@@ -8,7 +8,7 @@
       "installUrl": "https://github.com/tikiz-dev/tikiz-mods-pc-store-together",
       "modCount": 14,
       "requires": "BepInEx 5",
-      "summary": "A workbench autopilot, an employee to hire, smarter stock helpers, trolley bays and more."
+      "summary": "A workbench autopilot, a branch manager to hire, smarter helpers, trolley bays, a shop tablet and more."
     },
     {
       "slug": "tcg-card-shop-simulator",
