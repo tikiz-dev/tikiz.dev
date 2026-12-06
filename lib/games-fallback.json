@@ -1,0 +1,34 @@
+{
+  "games": [
+    {
+      "slug": "pc-store-together",
+      "title": "PC Store Together",
+      "nexusUrl": "https://www.nexusmods.com/profile/MematiX/mods?gameId=11162",
+      "steamUrl": "https://store.steampowered.com/app/4990940/PC_Store_Together/",
+      "installUrl": "https://github.com/tikiz-dev/tikiz-mods-pc-store-together",
+      "modCount": 14,
+      "requires": "BepInEx 5",
+      "summary": "A workbench autopilot, an employee to hire, smarter stock helpers, trolley bays and more."
+    },
+    {
+      "slug": "tcg-card-shop-simulator",
+      "title": "TCG Card Shop Simulator",
+      "nexusUrl": "https://www.nexusmods.com/profile/MematiX/mods?gameId=6826",
+      "steamUrl": "https://store.steampowered.com/app/3070070/TCG_Card_Shop_Simulator/",
+      "installUrl": "https://github.com/tikiz-dev/tikiz-mods-tcg-card-shop-simulator",
+      "modCount": 5,
+      "requires": "BepInEx 5",
+      "summary": "A rival shop, haggling customers, daily supplier deals, a bank and an automatic day."
+    },
+    {
+      "slug": "schedule-i",
+      "title": "Schedule I",
+      "nexusUrl": "https://www.nexusmods.com/profile/MematiX/mods?gameId=7381",
+      "steamUrl": "https://store.steampowered.com/app/3164500/Schedule_I/",
+      "installUrl": "https://github.com/tikiz-dev/tikiz-mods-schedule-i",
+      "modCount": 1,
+      "requires": "MelonLoader",
+      "summary": "A complete German translation, written from scratch."
+    }
+  ]
+}

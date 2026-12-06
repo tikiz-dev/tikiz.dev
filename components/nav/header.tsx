@@ -7,12 +7,10 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/nav/theme-toggle";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/brand/logo";
-import { NEXUS_PROFILE } from "@/lib/mods";
+import { NEXUS_PROFILE } from "@/lib/nexus";
 
 const NAV = [
-  { label: "PC Store Together", href: "/#pc-store-together" },
-  { label: "TCG Card Shop", href: "/#tcg-card-shop-simulator" },
-  { label: "Schedule I", href: "/#schedule-i" },
+  { label: "Games", href: "/#games" },
   { label: "Bug reports", href: "/berichte" },
 ];
 

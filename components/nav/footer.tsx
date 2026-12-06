@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui/container";
 import { ArrowUpRight } from "lucide-react";
+import { NEXUS_PROFILE } from "@/lib/nexus";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -20,20 +21,21 @@ export function Footer() {
           <div className="space-y-5">
             <Logo className="h-7 w-auto" />
             <p className="max-w-sm text-sm text-[color:var(--color-text-muted)]">
-              Free mods for PC Store Together, TCG Card Shop Simulator and
-              Schedule I. On Nexus Mods as MematiX.
+              Free mods for PC games, in English and German. On Nexus Mods
+              as MematiX.
             </p>
           </div>
 
           <FooterColumn title="Mods">
-            <FooterLink href="/#pc-store-together">PC Store Together</FooterLink>
-            <FooterLink href="/#tcg-card-shop-simulator">TCG Card Shop Simulator</FooterLink>
-            <FooterLink href="/#schedule-i">Schedule I</FooterLink>
+            <FooterLink href="/#games">All games</FooterLink>
+            <FooterLink href={`${NEXUS_PROFILE}/mods`} external>
+              All mods on Nexus
+            </FooterLink>
           </FooterColumn>
 
           <FooterColumn title="Help">
             <FooterLink href="/berichte">Bug reports</FooterLink>
-            <FooterLink href="https://www.nexusmods.com/profile/MematiX" external>
+            <FooterLink href={NEXUS_PROFILE} external>
               Nexus Mods
             </FooterLink>
           </FooterColumn>

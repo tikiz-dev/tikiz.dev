@@ -1,19 +1,27 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { GAMES, MOD_COUNT, NEXUS_PROFILE, nexusUrl, type Game } from "@/lib/mods";
+import { getGames, totalMods, type Game } from "@/lib/games";
+import { NEXUS_PROFILE } from "@/lib/nexus";
+
+// Die Spieleliste kommt aus tikiz-dev/tikiz-mods-site und wird stündlich neu eingelesen.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: { absolute: "Tikiz · Mods for PC Store Together, TCG Card Shop Simulator and Schedule I" },
-  description: `${MOD_COUNT} free mods by Tikiz for PC Store Together, TCG Card Shop Simulator and Schedule I. English and German. On Nexus Mods as MematiX.`,
+  title: { absolute: "Tikiz · Free mods for PC games" },
+  description:
+    "Free mods by Tikiz for PC games, in English and German. All mods are on Nexus Mods as MematiX.",
   alternates: { canonical: "/" },
 };
 
-export default function Home() {
+export default async function Home() {
+  const games = await getGames();
+  const mods = totalMods(games);
+  const gameWord = games.length === 1 ? "game" : "games";
+
   return (
     <div lang="en">
       <section className="relative isolate overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20 bg-hero-radial">
@@ -22,44 +30,51 @@ export default function Home() {
         <Container className="relative">
           <ScrollReveal>
             <Badge dot tone="brand">
-              {MOD_COUNT} mods · 3 games · free
+              {mods > 0 ? `${mods} mods · ` : ""}
+              {games.length} {gameWord} · free
             </Badge>
             <h1 className="display-1 mt-6 max-w-4xl">
               Mods that take the <span className="text-gradient-brand">busywork</span> off your
               shop.
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-[color:var(--color-text-muted)]">
-              Small, separate mods for PC Store Together and TCG Card Shop Simulator, plus a full
-              German translation of Schedule I. Install only the ones you want. Every mod speaks
-              English and German.
+              Small, separate mods you can mix as you like. Pick a game below to see all of its mods
+              on Nexus Mods. Every mod speaks English and German.
             </p>
             <p lang="de" className="mt-3 max-w-2xl text-sm text-[color:var(--color-text-subtle)]">
-              Kleine Mods für PC Store Together und TCG Card Shop Simulator, dazu eine deutsche
-              Übersetzung für Schedule I. Alle Mods gibt es auf Englisch und Deutsch.
+              Kleine Mods, die du beliebig kombinieren kannst. Wähl unten ein Spiel, dann siehst du
+              alle Mods dazu auf Nexus Mods. Alle Mods gibt es auf Englisch und Deutsch.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="#mods" size="lg" withArrow>
-                Browse the mods
+              <ButtonLink href="#games" size="lg" withArrow>
+                Pick a game
               </ButtonLink>
               <ButtonLink
-                href={NEXUS_PROFILE}
+                href={`${NEXUS_PROFILE}/mods`}
                 target="_blank"
                 rel="noopener noreferrer"
                 size="lg"
                 variant="secondary"
               >
-                MematiX on Nexus
+                All mods on Nexus
               </ButtonLink>
             </div>
           </ScrollReveal>
         </Container>
       </section>
 
-      <div id="mods" className="scroll-mt-24">
-        {GAMES.map((game) => (
-          <GameSection key={game.slug} game={game} />
-        ))}
-      </div>
+      <section id="games" aria-label="Games" className="scroll-mt-24 border-t border-white/5 py-20">
+        <Container>
+          <ScrollReveal>
+            <p className="eyebrow">Games we mod</p>
+            <ul className="mt-8 divide-y divide-white/5 border-y border-white/5">
+              {games.map((game) => (
+                <GameRow key={game.slug} game={game} />
+              ))}
+            </ul>
+          </ScrollReveal>
+        </Container>
+      </section>
 
       <section className="py-20">
         <Container>
@@ -96,58 +111,35 @@ export default function Home() {
   );
 }
 
-function GameSection({ game }: { game: Game }) {
+function GameRow({ game }: { game: Game }) {
+  const countLabel = game.modCount
+    ? `${game.modCount} ${game.modCount === 1 ? "mod" : "mods"}`
+    : null;
   return (
-    <section id={game.slug} className="scroll-mt-24 border-t border-white/5 py-20">
-      <Container>
-        <ScrollReveal className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow">
-              {game.mods.length} {game.mods.length === 1 ? "mod" : "mods"}
+    <li id={game.slug} className="scroll-mt-28">
+      <div className="grid gap-6 py-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-center">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-wider text-[color:var(--color-text-subtle)]">
+            {[countLabel, game.requires && `Needs ${game.requires}`].filter(Boolean).join(" · ")}
+          </p>
+          <h2 className="display-3 mt-2">{game.title}</h2>
+          {game.summary && (
+            <p className="mt-3 max-w-xl text-[15px] text-[color:var(--color-text-muted)]">
+              {game.summary}
             </p>
-            <h2 className="display-3 mt-3">{game.title}</h2>
-            <p className="mt-4 text-sm text-[color:var(--color-text-muted)]">
-              <span className="text-[color:var(--color-text)]">Needs:</span> {game.requires}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              <ExternalLink href={game.steamUrl}>Game on Steam</ExternalLink>
-              <ExternalLink href={game.repo}>Install guide</ExternalLink>
-            </div>
+          )}
+        </div>
+        <div className="flex flex-col items-start gap-4 md:items-end">
+          <ButtonLink href={game.nexusUrl} target="_blank" rel="noopener noreferrer" withArrow>
+            {game.title} mods on Nexus
+          </ButtonLink>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {game.steamUrl && <ExternalLink href={game.steamUrl}>Game on Steam</ExternalLink>}
+            {game.installUrl && <ExternalLink href={game.installUrl}>Install guide</ExternalLink>}
           </div>
-
-          <ul className="divide-y divide-white/5 border-y border-white/5">
-            {game.mods.map((mod) => (
-              <li key={mod.nexusId}>
-                <Link
-                  href={nexusUrl(game, mod)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group grid grid-cols-[1fr_auto] items-start gap-4 py-5 transition-colors hover:bg-white/[0.02] sm:px-3"
-                >
-                  <div>
-                    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span className="text-lg font-semibold text-[color:var(--color-text)]">
-                        Tikiz {mod.name}
-                      </span>
-                      <span className="font-mono text-xs text-[color:var(--color-text-subtle)]">
-                        v{mod.version}
-                      </span>
-                    </p>
-                    <p className="mt-1.5 text-[15px] text-[color:var(--color-text-muted)]">
-                      {mod.summary}
-                    </p>
-                  </div>
-                  <span className="mt-1 inline-flex items-center gap-1 text-sm text-[color:var(--color-brand-300)]">
-                    Nexus
-                    <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </ScrollReveal>
-      </Container>
-    </section>
+        </div>
+      </div>
+    </li>
   );
 }
 
