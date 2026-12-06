@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 
 const buttonVariants = cva(
-  "group relative inline-flex items-center justify-center gap-2 rounded-full " +
-    "font-medium transition-all duration-200 ease-[var(--ease-emphasized)] " +
+  "group relative inline-flex items-center justify-center gap-2 rounded-[6px] " +
+    "font-medium transition-colors duration-150 ease-[var(--ease-emphasized)] " +
     "disabled:pointer-events-none disabled:opacity-60 " +
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 " +
     "focus-visible:ring-offset-[color:var(--color-surface)] focus-visible:ring-[color:var(--color-brand-400)]",
@@ -13,20 +13,18 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-[color:var(--color-brand-500)] text-[color:var(--color-canvas-950)] " +
-          "hover:bg-[color:var(--color-brand-400)] " +
-          "shadow-[var(--shadow-glow-brand)] hover:shadow-[0_0_0_1px_rgb(31_167_255_/_0.4),0_24px_80px_-10px_rgb(31_167_255_/_0.5)]",
+          "bg-[color:var(--color-brand-400)] text-[color:var(--color-canvas-950)] " +
+          "hover:bg-[color:var(--color-brand-300)]",
         secondary:
-          "bg-white/5 text-[color:var(--color-text)] border border-white/10 backdrop-blur-sm " +
-          "hover:bg-white/8 hover:border-white/20",
+          "bg-transparent text-[color:var(--color-text)] border border-[color:var(--color-border-strong)] " +
+          "hover:border-[color:var(--color-canvas-400)]",
         ghost:
-          "text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] " +
-          "hover:bg-white/5",
+          "text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]",
       },
       size: {
         sm: "h-9 px-4 text-sm",
         md: "h-11 px-5 text-[15px]",
-        lg: "h-14 px-7 text-base",
+        lg: "h-12 px-5 text-base",
       },
     },
     defaultVariants: {

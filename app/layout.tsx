@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/utils";
-import { ThemeProvider } from "@/components/providers/theme-provider";
-import { LenisProvider } from "@/components/providers/lenis-provider";
+import { LANG_BOOT_SCRIPT } from "@/components/i18n/lang";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
@@ -26,10 +25,10 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — ${SITE.tagline}`,
+    default: `${SITE.name} · ${SITE.taglineEn}`,
     template: `%s · ${SITE.name}`,
   },
-  description: SITE.description,
+  description: SITE.descriptionEn,
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
@@ -44,16 +43,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "de_DE",
+    locale: "en_US",
+    alternateLocale: ["de_DE"],
     url: SITE.url,
     siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.tagline}`,
-    description: SITE.description,
+    title: `${SITE.name} · ${SITE.taglineEn}`,
+    description: SITE.descriptionEn,
   },
   twitter: {
     card: "summary_large_image",
     title: SITE.name,
-    description: SITE.description,
+    description: SITE.descriptionEn,
   },
   robots: {
     index: true,
@@ -69,8 +69,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#05060a" },
+    { color: "#14161a" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -81,15 +80,16 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="de"
-      data-theme="dark"
-      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
+      lang="en"
+      className={`${bricolage.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Feste Zeichenkette ohne Nutzereingaben: setzt die Sprache vor dem ersten Zeichnen. */}
+        <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>
-          <LenisProvider>{children}</LenisProvider>
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   );

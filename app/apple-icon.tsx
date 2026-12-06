@@ -13,7 +13,7 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #131419 0%, #05060a 100%)",
+          background: "linear-gradient(135deg, #1b1e23 0%, #121417 100%)",
           position: "relative",
         }}
       >
@@ -23,12 +23,6 @@ export default function AppleIcon() {
           viewBox="0 0 64 64"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <defs>
-            <linearGradient id="dot" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#48c5ff" />
-              <stop offset="100%" stopColor="#ff9a46" />
-            </linearGradient>
-          </defs>
           <path
             d="M18 22h28M32 22v26"
             stroke="#f5f5f6"
@@ -36,7 +30,7 @@ export default function AppleIcon() {
             strokeLinecap="round"
             fill="none"
           />
-          <circle cx="47" cy="45" r="5" fill="url(#dot)" />
+          <circle cx="47" cy="45" r="5" fill="#f0b44c" />
         </svg>
       </div>
     ),

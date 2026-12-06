@@ -1,158 +1,214 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
-import { ScrollReveal } from "@/components/animations/scroll-reveal";
+import { T } from "@/components/i18n/t";
+import { ExternalLink } from "@/components/home/external-link";
+import { GameMeta } from "@/components/home/game-meta";
+import { SuggestForm } from "@/components/home/suggest-form";
 import { getGames, totalMods, type Game } from "@/lib/games";
+import { getMods, modsByGame, type ModEntry } from "@/lib/mods-data";
 import { NEXUS_PROFILE } from "@/lib/nexus";
 
-// Die Spieleliste kommt aus tikiz-dev/tikiz-mods-site und wird stündlich neu eingelesen.
+// Spiele und Mods kommen aus tikiz-dev/tikiz-mods-site und werden stündlich neu eingelesen.
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: { absolute: "Tikiz · Free mods for PC games" },
+  title: { absolute: "Tikiz · Mods for PC games" },
   description:
     "Free mods by Tikiz for PC games, in English and German. All mods are on Nexus Mods as MematiX.",
   alternates: { canonical: "/" },
 };
 
 export default async function Home() {
-  const games = await getGames();
-  const mods = totalMods(games);
-  const gameWord = games.length === 1 ? "game" : "games";
+  const [games, mods] = await Promise.all([getGames(), getMods()]);
+  const byGame = modsByGame(mods);
+  const modCount = mods.length || totalMods(games);
+  const titles = games.map((g) => g.title);
+  const gameList = [titles.slice(0, -1).join(", "), titles.at(-1)].filter(Boolean);
 
   return (
-    <div lang="en">
-      <section className="relative isolate overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20 bg-hero-radial">
-        <div aria-hidden className="absolute inset-0 bg-grid opacity-30" />
-        <div aria-hidden className="absolute inset-0 bg-noise opacity-60 mix-blend-overlay" />
-        <Container className="relative">
-          <ScrollReveal>
-            <Badge dot tone="brand">
-              {mods > 0 ? `${mods} mods · ` : ""}
-              {games.length} {gameWord} · free
-            </Badge>
-            <h1 className="display-1 mt-6 max-w-4xl">
-              Mods that take the <span className="text-gradient-brand">busywork</span> off your
-              shop.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg text-[color:var(--color-text-muted)]">
-              Small, separate mods you can mix as you like. Pick a game below to see all of its mods
-              on Nexus Mods. Every mod speaks English and German.
-            </p>
-            <p lang="de" className="mt-3 max-w-2xl text-sm text-[color:var(--color-text-subtle)]">
-              Kleine Mods, die du beliebig kombinieren kannst. Wähl unten ein Spiel, dann siehst du
-              alle Mods dazu auf Nexus Mods. Alle Mods gibt es auf Englisch und Deutsch.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="#games" size="lg" withArrow>
-                Pick a game
-              </ButtonLink>
-              <ButtonLink
-                href={`${NEXUS_PROFILE}/mods`}
-                target="_blank"
-                rel="noopener noreferrer"
-                size="lg"
-                variant="secondary"
-              >
-                All mods on Nexus
-              </ButtonLink>
-            </div>
-          </ScrollReveal>
+    <>
+      <section className="pt-32 pb-14 sm:pt-40">
+        <Container>
+          <h1 className="display-1 max-w-4xl">
+            <T
+              en={`Small mods for ${gameList.join(" and ")}.`}
+              de={`Kleine Mods für ${gameList.join(" und ")}.`}
+            />
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[color:var(--color-text-muted)]">
+            <T
+              en={`Each mod does one thing. Install the ones you want and leave out the rest. Every mod has English and German text. ${modCount} mods so far, all free, all on Nexus Mods.`}
+              de={`Jede Mod macht genau eine Sache. Nimm die, die du willst, den Rest lässt du weg. Jede Mod hat englische und deutsche Texte. Bisher ${modCount} Mods, alle kostenlos, alle auf Nexus Mods.`}
+            />
+          </p>
+          <p className="mt-6">
+            <ExternalLink href={`${NEXUS_PROFILE}/mods`}>
+              <T en="All mods on Nexus" de="Alle Mods auf Nexus" />
+            </ExternalLink>
+          </p>
         </Container>
       </section>
 
-      <section id="games" aria-label="Games" className="scroll-mt-24 border-t border-white/5 py-20">
+      <section id="games" aria-labelledby="games-title" className="scroll-mt-20 py-16 sm:py-24">
         <Container>
-          <ScrollReveal>
-            <p className="eyebrow">Games we mod</p>
-            <ul className="mt-8 divide-y divide-white/5 border-y border-white/5">
-              {games.map((game) => (
-                <GameRow key={game.slug} game={game} />
-              ))}
-            </ul>
-          </ScrollReveal>
+          <h2 id="games-title" className="text-2xl font-semibold">
+            <T en="The games" de="Die Spiele" />
+          </h2>
+          <ul className="mt-6 divide-y divide-[color:var(--color-border)] border-y border-[color:var(--color-border)]">
+            {games.map((game) => (
+              <GameRow key={game.slug} game={game} mods={byGame.get(game.slug) ?? []} />
+            ))}
+          </ul>
         </Container>
       </section>
 
-      <section className="py-20">
+      <section aria-labelledby="bugs-title" className="py-12">
         <Container>
-          <ScrollReveal className="grid gap-10 rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-12 md:grid-cols-[1.2fr_1fr]">
+          <div className="max-w-2xl border-l-2 border-[color:var(--color-brand-400)] pl-6">
+            <h2 id="bugs-title" className="text-2xl font-semibold">
+              <T
+                en="Found a bug? Report it from inside the game."
+                de="Fehler gefunden? Melde ihn direkt im Spiel."
+              />
+            </h2>
+            <p className="mt-4 leading-relaxed text-[color:var(--color-text-muted)]">
+              <T
+                en={
+                  <>
+                    In the PC Store Together mods, open{" "}
+                    <strong className="text-[color:var(--color-text)]">
+                      Settings › Tikiz-Mods › Report a problem
+                    </strong>{" "}
+                    and pick the mod. The mod sends me a bug report, shows you a short code and opens
+                    its Nexus page. The code is already in your clipboard. Paste it into your
+                    comment, then I know which report is yours.
+                  </>
+                }
+                de={
+                  <>
+                    Öffne in den PC-Store-Together-Mods{" "}
+                    <strong className="text-[color:var(--color-text)]">
+                      Settings › Tikiz-Mods › Report a problem
+                    </strong>{" "}
+                    und wähl die Mod. Die Mod schickt mir einen Fehlerbericht, zeigt dir einen kurzen
+                    Code und öffnet ihre Nexus-Seite. Der Code liegt schon in deiner Zwischenablage.
+                    Füg ihn in deinen Kommentar ein, dann weiß ich, welcher Bericht deiner ist.
+                  </>
+                }
+              />
+            </p>
+            <p className="mt-3 text-sm text-[color:var(--color-text-subtle)]">
+              <T
+                en="TCG Card Shop Simulator and Schedule I: please leave a comment on the mod's Nexus page."
+                de="TCG Card Shop Simulator und Schedule I: Schreib bitte einen Kommentar auf die Nexus-Seite der Mod."
+              />
+            </p>
+            <p className="mt-3 text-sm text-[color:var(--color-text-muted)]">
+              <T
+                en="The mod only sends something when you click. I delete every report after 90 days."
+                de="Die Mod sendet nur, wenn du klickst. Jeden Bericht lösche ich nach 90 Tagen."
+              />{" "}
+              <Link href="/berichte" className="text-[color:var(--color-brand-300)] underline underline-offset-4">
+                <T en="What a report contains" de="Was ein Bericht enthält" />
+              </Link>
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section id="suggest" aria-labelledby="suggest-title" className="scroll-mt-20 py-16 sm:py-20">
+        <Container>
+          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
             <div>
-              <p className="eyebrow">Something broken?</p>
-              <h2 className="display-3 mt-4">Report it right from the game.</h2>
-              <p className="mt-5 max-w-xl text-[color:var(--color-text-muted)]">
-                In the PC Store Together mods, open{" "}
-                <strong className="text-[color:var(--color-text)]">
-                  Settings › Tikiz-Mods › Report a problem
-                </strong>{" "}
-                and click the mod that has the problem. The mod sends us a bug report, shows you a
-                short code and opens its Nexus page. The code is already in your clipboard: paste it
-                into your comment, and we know which report is yours.
-              </p>
-              <p className="mt-3 max-w-xl text-sm text-[color:var(--color-text-subtle)]">
-                TCG Card Shop Simulator and Schedule I: please leave a comment on the mod&apos;s Nexus
-                page.
+              <h2 id="suggest-title" className="text-2xl font-semibold">
+                <T en="Which game should I mod next?" de="Welches Spiel soll ich als Nächstes modden?" />
+              </h2>
+              <p className="mt-4 max-w-md leading-relaxed text-[color:var(--color-text-muted)]">
+                <T
+                  en="Tell me the game and what bugs you about it. I read every suggestion. I can't promise I'll build it."
+                  de="Sag mir das Spiel und was dich daran stört. Ich lese jeden Vorschlag. Versprechen kann ich nichts."
+                />
               </p>
             </div>
-            <div className="flex flex-col justify-end gap-3">
-              <ButtonLink href="/berichte" variant="secondary" withArrow>
-                What a report contains
-              </ButtonLink>
-              <p className="text-sm text-[color:var(--color-text-subtle)]">
-                Sent only after your click. Read only by us. Deleted after 90 days.
-              </p>
-            </div>
-          </ScrollReveal>
+            <SuggestForm />
+          </div>
         </Container>
       </section>
-    </div>
+    </>
   );
 }
 
-function GameRow({ game }: { game: Game }) {
-  const countLabel = game.modCount
-    ? `${game.modCount} ${game.modCount === 1 ? "mod" : "mods"}`
-    : null;
+function GameRow({ game, mods }: { game: Game; mods: ModEntry[] }) {
+  const count = mods.length || game.modCount || 0;
+  const cover = mods[0];
   return (
-    <li id={game.slug} className="scroll-mt-28">
-      <div className="grid gap-6 py-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-center">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-[color:var(--color-text-subtle)]">
-            {[countLabel, game.requires && `Needs ${game.requires}`].filter(Boolean).join(" · ")}
-          </p>
-          <h2 className="display-3 mt-2">{game.title}</h2>
-          {game.summary && (
-            <p className="mt-3 max-w-xl text-[15px] text-[color:var(--color-text-muted)]">
-              {game.summary}
-            </p>
+    <li id={game.slug} className="grid scroll-mt-20 gap-6 py-10 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-10">
+      {cover ? (
+        <Link
+          href={`/games/${game.slug}`}
+          tabIndex={-1}
+          aria-hidden
+          className="block overflow-hidden rounded-[6px] bg-[color:var(--color-surface-muted)]"
+        >
+          <Image
+            src={cover.imageUrl}
+            alt=""
+            width={960}
+            height={540}
+            unoptimized
+            loading="lazy"
+            className="aspect-video h-auto w-full object-cover"
+          />
+        </Link>
+      ) : (
+        <div aria-hidden className="hidden md:block" />
+      )}
+      <div>
+        <h3 className="display-3">
+          {mods.length > 0 ? (
+            <Link href={`/games/${game.slug}`} className="hover:underline hover:underline-offset-4">
+              {game.title}
+            </Link>
+          ) : (
+            game.title
           )}
+        </h3>
+        <div className="mt-2">
+          <GameMeta game={game} count={count} />
         </div>
-        <div className="flex flex-col items-start gap-4 md:items-end">
-          <ButtonLink href={game.nexusUrl} target="_blank" rel="noopener noreferrer" withArrow>
-            {game.title} mods on Nexus
-          </ButtonLink>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {game.steamUrl && <ExternalLink href={game.steamUrl}>Game on Steam</ExternalLink>}
-            {game.installUrl && <ExternalLink href={game.installUrl}>Install guide</ExternalLink>}
-          </div>
+        {game.summary && (
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[color:var(--color-text-muted)]">
+            <T en={game.summary} de={game.summaryDe ?? game.summary} />
+          </p>
+        )}
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+          {mods.length > 0 && (
+            <ButtonLink href={`/games/${game.slug}`} size="sm" withArrow>
+              {count === 1 ? (
+                <T en="See the mod" de="Zur Mod" />
+              ) : (
+                <T en={`See all ${count} mods`} de={`Alle ${count} Mods ansehen`} />
+              )}
+            </ButtonLink>
+          )}
+          <ExternalLink href={game.nexusUrl}>
+            <T en="On Nexus" de="Auf Nexus" />
+          </ExternalLink>
+          {game.steamUrl && (
+            <ExternalLink href={game.steamUrl}>
+              <T en="Game on Steam" de="Spiel auf Steam" />
+            </ExternalLink>
+          )}
+          {game.installUrl && (
+            <ExternalLink href={game.installUrl}>
+              <T en="GitHub and install guide" de="GitHub und Anleitung" />
+            </ExternalLink>
+          )}
         </div>
       </div>
     </li>
-  );
-}
-
-function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 text-[color:var(--color-brand-300)] underline-offset-4 hover:underline"
-    >
-      {children}
-      <ArrowUpRight className="size-3.5" />
-    </a>
   );
 }

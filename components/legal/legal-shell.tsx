@@ -1,29 +1,28 @@
+import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
-import { PageHero } from "@/components/sections/page-hero";
 
+/** Schlichte Hülle für Textseiten: Titel, Stand, Inhalt. Ohne Animation, ohne JavaScript lesbar. */
 export function LegalShell({
-  eyebrow,
   title,
-  lastUpdated,
+  updated,
   children,
 }: {
-  eyebrow: string;
-  title: string;
-  lastUpdated: string;
-  children: React.ReactNode;
+  title: ReactNode;
+  /** Zeile unter dem Titel, zum Beispiel „Stand: Dezember 2026“. */
+  updated: ReactNode;
+  children: ReactNode;
 }) {
   return (
-    <>
-      <PageHero
-        eyebrow={eyebrow}
-        title={title}
-        description={`Stand: ${lastUpdated}`}
-      />
-      <section className="relative py-16 sm:py-20">
-        <Container>
-          <article className="prose-tx mx-auto">{children}</article>
-        </Container>
-      </section>
-    </>
+    <section className="pt-28 pb-16 sm:pt-32">
+      <Container>
+        <div className="mx-auto max-w-[68ch]">
+          <h1 className="text-3xl font-semibold tracking-tight text-[color:var(--color-text)] sm:text-4xl">
+            {title}
+          </h1>
+          <p className="mt-2 text-sm text-[color:var(--color-text-subtle)]">{updated}</p>
+          <article className="prose-tx mt-10">{children}</article>
+        </div>
+      </Container>
+    </section>
   );
 }

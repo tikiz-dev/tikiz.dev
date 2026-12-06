@@ -11,11 +11,7 @@ export const metadata: Metadata = {
 
 export default function DatenschutzPage() {
   return (
-    <LegalShell
-      eyebrow="Rechtliches"
-      title="Datenschutzerklärung"
-      lastUpdated="Dezember 2026"
-    >
+    <LegalShell title="Datenschutzerklärung" updated="Stand: Dezember 2026">
       <h2>1. Verantwortlicher</h2>
       <p>
         Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne
@@ -82,23 +78,27 @@ export default function DatenschutzPage() {
         spätestens 30 Tagen gelöscht.
       </p>
 
-      <h2>5. Kontaktaufnahme</h2>
+      <h2>5. Kontakt und Spielvorschläge</h2>
       <p>
-        Bei der Kontaktaufnahme per E-Mail oder über das Kontaktformular
-        werden die Angaben des Nutzers zur Bearbeitung der Anfrage und für den
-        Fall, dass Anschlussfragen entstehen, gespeichert. Die Übermittlung an
-        unseren E-Mail-Provider erfolgt verschlüsselt.
+        Bei einer Kontaktaufnahme per E-Mail speichern wir die Angaben, um die
+        Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
+        (berechtigtes Interesse an der Beantwortung). Die E-Mails löschen wir,
+        sobald die Anfrage erledigt ist und keine Aufbewahrungspflichten
+        entgegenstehen.
       </p>
       <p>
-        Für den Versand von E-Mails über das Kontaktformular nutzen wir den
-        Dienst Resend (Resend, Inc., 2261 Market Street #5039, San Francisco,
-        CA 94114, USA). Mit Resend besteht ein Auftragsverarbeitungsvertrag
-        auf Basis der EU-Standardvertragsklauseln. Rechtsgrundlage für die
-        Verarbeitung ist Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung) bzw.
-        Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer
-        zuverlässigen E-Mail-Zustellung). Die übermittelten Daten verbleiben
-        bei uns, bis die Anfrage abgeschlossen ist und keine gesetzlichen
-        Aufbewahrungspflichten entgegenstehen.
+        Über das Formular „Spiel vorschlagen“ auf der Startseite können
+        Besucher ein Spiel für neue Mods vorschlagen.{" "}
+        <strong>Verarbeitete Daten:</strong> der Name des Spiels, freiwillig ein
+        Steam-Link, ein Wunsch an die Mod und ein Nexus-Name, dazu die
+        Sprache der Seite und der Zeitpunkt. Die IP-Adresse wird dafür nicht
+        verwendet. <strong>Zweck und Rechtsgrundlage:</strong> Auswahl
+        künftiger Mods, Art. 6 Abs. 1 lit. f DSGVO.{" "}
+        <strong>Speicherort:</strong> dasselbe private Repository bei GitHub,
+        Inc. (USA) wie die Fehlerberichte (Abschnitt 6).{" "}
+        <strong>Speicherdauer:</strong> Jeder Vorschlag wird nach 90 Tagen
+        automatisch gelöscht, auf Wunsch früher. Dazu genügt der Code, den der
+        Besucher nach dem Senden erhält.
       </p>
 
       <h2>6. Fehlerberichte aus den Tikiz-Mods</h2>
@@ -141,9 +141,10 @@ export default function DatenschutzPage() {
       <p>
         Diese Website setzt keine Tracking-Cookies und keine Drittanbieter-
         Analyse-Tools (z.B. Google Analytics, Facebook Pixel) ein. Es werden
-        ausschließlich technisch notwendige Cookies verwendet — sofern
-        überhaupt Cookies gesetzt werden. Eine Einwilligung des Nutzers ist
-        hierfür nicht erforderlich.
+        ausschließlich technisch notwendige Cookies verwendet, sofern
+        überhaupt Cookies gesetzt werden. Die gewählte Sprache speichert der
+        Browser lokal (localStorage). Diese Angabe verlässt das Gerät nicht.
+        Eine Einwilligung des Nutzers ist hierfür nicht erforderlich.
       </p>
 
       <h2>8. Schriftarten (Fonts)</h2>

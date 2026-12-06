@@ -1,36 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalShell } from "@/components/legal/legal-shell";
+import { L, T } from "@/components/i18n/t";
+import { NEXUS_PROFILE } from "@/lib/nexus";
 
 export const metadata: Metadata = {
-  title: "Bug reports · Fehlerberichte",
+  title: "Bug reports",
   description:
     "What the Tikiz mods send when you click “Report a problem”, who reads it and when it is deleted.",
   alternates: { canonical: "/berichte" },
   robots: { index: true, follow: true },
 };
 
-const NEXUS_PROFILE = "https://www.nexusmods.com/profile/MematiX";
+function NexusLink({ children }: { children: React.ReactNode }) {
+  return (
+    <a href={NEXUS_PROFILE} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
 
 export default function BerichtePage() {
   return (
     <LegalShell
-      eyebrow="Tikiz Mods"
-      title="Bug reports · Fehlerberichte"
-      lastUpdated="December 2026 · Dezember 2026"
+      title={<T en="Bug reports" de="Fehlerberichte" />}
+      updated={<T en="Last updated: December 2026" de="Stand: Dezember 2026" />}
     >
-      <p>
-        <a href="#english">English</a> · <a href="#deutsch">Deutsch</a>
-      </p>
-
-      <section id="english" lang="en">
-        <h2>Bug reports from the Tikiz mods</h2>
+      <L lang="en">
         <p>
-          When you click <strong>“Report a problem”</strong> in a Tikiz mod, the mod sends a bug
-          report to us. It only does this after your click. It never sends anything on its own.
+          When you click <strong>“Report a problem”</strong> in a Tikiz mod, the mod sends me a bug
+          report. It only does this after your click. It never sends anything on its own.
         </p>
 
-        <h3>What is sent</h3>
+        <h2>What is sent</h2>
         <ul>
           <li>
             What you write in the form: bug or suggestion, a title and, if you like, a name (for
@@ -52,60 +54,62 @@ export default function BerichtePage() {
           details, for example folder names or the names of other mods.
         </p>
 
-        <h3>Why</h3>
+        <h2>Why</h2>
         <p>
-          So we can find and fix the problem. After sending, you get a short code, for example{" "}
-          <code>A7K3Q</code>. Write this code in your comment on Nexus Mods. Then we know which
+          So I can find and fix the problem. After sending, you get a short code, for example{" "}
+          <code>A7K3Q</code>. Write this code in your comment on Nexus Mods. Then I know which
           report is yours.
         </p>
 
-        <h3>Who reads it</h3>
+        <h2>Who reads it</h2>
         <p>
-          Only the Tikiz developers. Reports are stored privately. Nobody else can open them, not
-          even with the code. An AI assistant (Claude by Anthropic) helps us analyse the reports.
+          Only me. Reports are stored privately. Nobody else can open them, not even with the code.
+          An AI assistant (Claude by Anthropic) helps me analyse the reports.
         </p>
 
-        <h3>How long</h3>
-        <p>Every report is deleted automatically after 90 days.</p>
-
-        <h3>Protection against abuse</h3>
+        <h2>How long</h2>
         <p>
-          There is no limit per player, and your IP address is not used. Only the total number of
-          reports per day is capped.
+          Every report is deleted automatically after 90 days. There is no limit per player, and
+          your IP address is not used. Only the total number of reports per day is capped.
         </p>
 
-        <h3>Delete your report earlier</h3>
+        <h2>Delete your report earlier</h2>
         <p>
-          Send us your code, in a comment on Nexus Mods or as a message to{" "}
-          <a href={NEXUS_PROFILE} target="_blank" rel="noopener noreferrer">
-            MematiX on Nexus
-          </a>
-          . We delete the report.
+          Send me your code, in a comment on Nexus Mods or as a message to{" "}
+          <NexusLink>MematiX on Nexus</NexusLink>. I delete the report.
+        </p>
+
+        <h2 id="vorschlaege">Game suggestions</h2>
+        <p>
+          The form “Suggest a game” on the start page sends me the name of the game and, if you
+          fill them in, a Steam link, what the mod should do and your Nexus name. It is stored in
+          the same private place as the bug reports and deleted after 90 days. Your IP address is
+          not used. To delete it earlier, send me the code you got after sending.
         </p>
 
         <p>
           More: <Link href="/datenschutz">Privacy policy</Link> (German) ·{" "}
           <Link href="/impressum">Imprint</Link>
         </p>
-      </section>
+      </L>
 
-      <hr />
-
-      <section id="deutsch" lang="de">
-        <h2>Fehlerberichte aus den Tikiz-Mods</h2>
+      <L lang="de">
         <p>
           Wenn du in einer Tikiz-Mod auf <strong>„Problem melden“</strong> klickst, schickt die Mod
-          einen Fehlerbericht an uns. Das passiert nur nach deinem Klick, nie von selbst.
+          mir einen Fehlerbericht. Das passiert nur nach deinem Klick, nie von selbst.
         </p>
 
-        <h3>Was gesendet wird</h3>
+        <h2>Was gesendet wird</h2>
         <ul>
           <li>
             Was du ins Formular schreibst: Fehler oder Vorschlag, einen Titel und auf Wunsch einen
             Namen (zum Beispiel deinen Nexus-Namen) und eine Beschreibung.
           </li>
           <li>Die Version der Mod und des Spiels sowie deine Spielsprache.</li>
-          <li>Dein Betriebssystem und deine Bildschirmauflösung sowie die Versionen von Unity und BepInEx.</li>
+          <li>
+            Dein Betriebssystem und deine Bildschirmauflösung sowie die Versionen von Unity und
+            BepInEx.
+          </li>
           <li>Die Liste der geladenen Mods.</li>
           <li>Die Einstellungen der Tikiz-Mods.</li>
           <li>
@@ -120,42 +124,46 @@ export default function BerichtePage() {
           Angaben stehen, zum Beispiel Ordnernamen oder die Namen anderer Mods.
         </p>
 
-        <h3>Wozu</h3>
+        <h2>Wozu</h2>
         <p>
-          Damit wir das Problem finden und beheben können. Nach dem Senden bekommst du einen kurzen
+          Damit ich das Problem finden und beheben kann. Nach dem Senden bekommst du einen kurzen
           Code, zum Beispiel <code>A7K3Q</code>. Schreib diesen Code in deinen Kommentar auf Nexus
-          Mods. Dann wissen wir, welcher Bericht deiner ist.
+          Mods. Dann weiß ich, welcher Bericht deiner ist.
         </p>
 
-        <h3>Wer ihn liest</h3>
+        <h2>Wer ihn liest</h2>
         <p>
-          Nur die Tikiz-Entwickler. Die Berichte liegen privat. Niemand sonst kann sie öffnen, auch
-          nicht mit dem Code. Ein KI-Assistent (Claude von Anthropic) hilft uns bei der Auswertung.
+          Nur ich. Die Berichte liegen privat. Niemand sonst kann sie öffnen, auch nicht mit dem
+          Code. Ein KI-Assistent (Claude von Anthropic) hilft mir bei der Auswertung.
         </p>
 
-        <h3>Wie lange</h3>
-        <p>Jeder Bericht wird nach 90 Tagen automatisch gelöscht.</p>
-
-        <h3>Schutz vor Missbrauch</h3>
+        <h2>Wie lange</h2>
         <p>
-          Es gibt keine Grenze je Spieler, und deine IP-Adresse wird nicht verwendet. Begrenzt ist
-          nur die Gesamtzahl der Berichte pro Tag.
+          Jeder Bericht wird nach 90 Tagen automatisch gelöscht. Es gibt keine Grenze je Spieler,
+          und deine IP-Adresse wird nicht verwendet. Begrenzt ist nur die Gesamtzahl der Berichte
+          pro Tag.
         </p>
 
-        <h3>Bericht früher löschen</h3>
+        <h2>Bericht früher löschen</h2>
         <p>
-          Schick uns deinen Code, als Kommentar auf Nexus Mods oder als Nachricht an{" "}
-          <a href={NEXUS_PROFILE} target="_blank" rel="noopener noreferrer">
-            MematiX auf Nexus
-          </a>
-          . Wir löschen den Bericht.
+          Schick mir deinen Code, als Kommentar auf Nexus Mods oder als Nachricht an{" "}
+          <NexusLink>MematiX auf Nexus</NexusLink>. Ich lösche den Bericht.
+        </p>
+
+        <h2 id="vorschlaege-de">Spielvorschläge</h2>
+        <p>
+          Das Formular „Spiel vorschlagen“ auf der Startseite schickt mir den Namen des Spiels und,
+          wenn du sie ausfüllst, einen Steam-Link, deinen Wunsch an die Mod und deinen Nexus-Namen.
+          Der Vorschlag liegt am selben privaten Ort wie die Fehlerberichte und wird nach 90 Tagen
+          gelöscht. Deine IP-Adresse wird nicht verwendet. Willst du ihn früher löschen lassen,
+          schick mir den Code, den du nach dem Senden bekommen hast.
         </p>
 
         <p>
           Mehr: <Link href="/datenschutz">Datenschutzerklärung</Link> ·{" "}
           <Link href="/impressum">Impressum</Link>
         </p>
-      </section>
+      </L>
     </LegalShell>
   );
 }

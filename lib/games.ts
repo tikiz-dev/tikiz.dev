@@ -23,6 +23,7 @@ const gameSchema = z.object({
   modCount: z.number().int().min(1).max(999).optional(),
   requires: z.string().trim().max(60).optional(),
   summary: z.string().trim().max(200).optional(),
+  summaryDe: z.string().trim().max(200).optional(),
 });
 
 export type Game = z.infer<typeof gameSchema>;

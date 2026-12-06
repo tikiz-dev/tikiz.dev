@@ -8,7 +8,8 @@
       "installUrl": "https://github.com/tikiz-dev/tikiz-mods-pc-store-together",
       "modCount": 14,
       "requires": "BepInEx 5",
-      "summary": "A workbench autopilot, a branch manager to hire, smarter helpers, trolley bays, a shop tablet and more."
+      "summary": "A workbench autopilot, a branch manager to hire, smarter helpers, trolley bays, a shop tablet and more.",
+      "summaryDe": "Ein Werkbank-Autopilot, eine Filialleitung zum Einstellen, schlauere Helfer, Parkbuchten für Rollwagen, ein Laden-Tablet und mehr."
     },
     {
       "slug": "tcg-card-shop-simulator",
@@ -18,7 +19,8 @@
       "installUrl": "https://github.com/tikiz-dev/tikiz-mods-tcg-card-shop-simulator",
       "modCount": 5,
       "requires": "BepInEx 5",
-      "summary": "A rival shop, haggling customers, daily supplier deals, a bank and an automatic day."
+      "summary": "A rival shop, haggling customers, daily supplier deals, a bank and an automatic day.",
+      "summaryDe": "Ein Konkurrenzladen, feilschende Kunden, tägliche Lieferantenangebote, eine Bank und ein automatischer Tag."
     },
     {
       "slug": "schedule-i",
@@ -28,7 +30,8 @@
       "installUrl": "https://github.com/tikiz-dev/tikiz-mods-schedule-i",
       "modCount": 1,
       "requires": "MelonLoader",
-      "summary": "A complete German translation, written from scratch."
+      "summary": "A complete German translation, written from scratch.",
+      "summaryDe": "Eine vollständige deutsche Übersetzung, selbst geschrieben."
     }
   ]
 }

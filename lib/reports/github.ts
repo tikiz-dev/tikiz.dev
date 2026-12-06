@@ -11,7 +11,7 @@ import { parseReportKind, parseReportMods, type ReportKind } from "./form";
  * in der Bearbeitungshistorie sichtbar und lassen sich nicht automatisch löschen.
  */
 
-type GitHubConfig = { token: string; repo: string };
+export type GitHubConfig = { token: string; repo: string };
 
 export function githubConfig(): GitHubConfig | null {
   const token = process.env.REPORTS_GITHUB_TOKEN;
@@ -50,9 +50,15 @@ async function gh<T>(cfg: GitHubConfig, path: string, body: unknown): Promise<T>
  * Zählt die heute (UTC) angelegten Berichts-Issues. Ersatz für den Tageszähler, solange kein Redis
  * eingerichtet ist. Die GitHub-Suche hinkt einige Sekunden hinterher, für eine Obergrenze reicht das.
  */
-export async function countReportsToday(cfg: GitHubConfig, now: Date = new Date()): Promise<number> {
+export const SUGGESTION_LABEL = "game-suggestion";
+
+export async function countReportsToday(
+  cfg: GitHubConfig,
+  now: Date = new Date(),
+  filter: string = `-label:${SUGGESTION_LABEL}`,
+): Promise<number> {
   const day = now.toISOString().slice(0, 10);
-  const q = encodeURIComponent(`repo:${cfg.repo} is:issue created:>=${day}`);
+  const q = encodeURIComponent(`repo:${cfg.repo} is:issue created:>=${day} ${filter}`);
   const res = await fetch(`https://api.github.com/search/issues?q=${q}&per_page=1`, {
     headers: {
       Authorization: `Bearer ${cfg.token}`,
@@ -124,7 +130,55 @@ function buildIssueBody(
   ].join("\n");
 }
 
-/** Legt den Bericht ab und gibt den Code zurück. Bei einem schon vergebenen Code wird neu gewürfelt. */
+type BranchEntry = {
+  /** Zweig `<prefix>/<CODE>`, zum Beispiel `report` oder `suggestion`. */
+  prefix: string;
+  fileName: string;
+  content: string;
+  commitMessage: string;
+  issue: { title: string; body: string; labels: string[] };
+};
+
+/**
+ * Legt einen Eintrag auf einem eigenen Zweig ab, dazu ein Issue nur mit Metadaten, und gibt den Code zurück.
+ * Bei einem schon vergebenen Code wird neu gewürfelt.
+ */
+export async function storeOnBranch(
+  cfg: GitHubConfig,
+  build: (code: string) => BranchEntry,
+): Promise<string> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const code = reportCode();
+    const entry = build(code);
+    const blob = await gh<{ sha: string }>(cfg, "/git/blobs", {
+      content: Buffer.from(entry.content, "utf-8").toString("base64"),
+      encoding: "base64",
+    });
+    const tree = await gh<{ sha: string }>(cfg, "/git/trees", {
+      tree: [{ path: entry.fileName, mode: "100644", type: "blob", sha: blob.sha }],
+    });
+    const commit = await gh<{ sha: string }>(cfg, "/git/commits", {
+      message: entry.commitMessage,
+      tree: tree.sha,
+      parents: [],
+    });
+    try {
+      await gh(cfg, "/git/refs", { ref: `refs/heads/${entry.prefix}/${code}`, sha: commit.sha });
+    } catch (err) {
+      if (err instanceof GitHubError && err.status === 422) continue; // Code schon vergeben
+      throw err;
+    }
+    try {
+      await gh(cfg, "/issues", entry.issue);
+    } catch {
+      // Eintrag liegt sicher ab. Ein fehlendes Issue soll niemanden um seinen Code bringen.
+    }
+    return code;
+  }
+  throw new Error("no free code");
+}
+
+/** Legt den Bericht ab und gibt den Code zurück. */
 export async function storeReport(
   cfg: GitHubConfig,
   meta: ReportMeta,
@@ -135,37 +189,15 @@ export async function storeReport(
 ): Promise<string> {
   const kind = parseReportKind(text);
   const mods = parseReportMods(text);
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const code = reportCode();
-    const content = buildReportFile(code, meta, text, receivedAt, userAgent);
-    const blob = await gh<{ sha: string }>(cfg, "/git/blobs", {
-      content: Buffer.from(content, "utf-8").toString("base64"),
-      encoding: "base64",
-    });
-    const tree = await gh<{ sha: string }>(cfg, "/git/trees", {
-      tree: [{ path: "report.txt", mode: "100644", type: "blob", sha: blob.sha }],
-    });
-    const commit = await gh<{ sha: string }>(cfg, "/git/commits", {
-      message: `Bericht ${code} (${meta.mod} ${meta.v})`,
-      tree: tree.sha,
-      parents: [],
-    });
-    try {
-      await gh(cfg, "/git/refs", { ref: `refs/heads/report/${code}`, sha: commit.sha });
-    } catch (err) {
-      if (err instanceof GitHubError && err.status === 422) continue; // Code schon vergeben
-      throw err;
-    }
-    try {
-      await gh(cfg, "/issues", {
-        title: `${code} ${KIND_TEXT[kind]} · ${(mods ?? meta.mod).slice(0, 100)} ${meta.v}`,
-        body: buildIssueBody(cfg, { code, meta, kind, mods }, receivedAt, bytes),
-        labels: [KIND_LABEL[kind]],
-      });
-    } catch {
-      // Bericht liegt sicher ab. Ein fehlendes Issue soll den Spieler nicht um seinen Code bringen.
-    }
-    return code;
-  }
-  throw new Error("no free code");
+  return storeOnBranch(cfg, (code) => ({
+    prefix: "report",
+    fileName: "report.txt",
+    content: buildReportFile(code, meta, text, receivedAt, userAgent),
+    commitMessage: `Bericht ${code} (${meta.mod} ${meta.v})`,
+    issue: {
+      title: `${code} ${KIND_TEXT[kind]} · ${(mods ?? meta.mod).slice(0, 100)} ${meta.v}`,
+      body: buildIssueBody(cfg, { code, meta, kind, mods }, receivedAt, bytes),
+      labels: [KIND_LABEL[kind]],
+    },
+  }));
 }

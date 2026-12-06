@@ -21,12 +21,8 @@ export function Logo({
       >
         <defs>
           <linearGradient id="tx-bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#131419" />
-            <stop offset="100%" stopColor="#05060a" />
-          </linearGradient>
-          <linearGradient id="tx-dot-sq" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#48c5ff" />
-            <stop offset="100%" stopColor="#ff9a46" />
+            <stop offset="0%" stopColor="#1b1e23" />
+            <stop offset="100%" stopColor="#121417" />
           </linearGradient>
         </defs>
         {/* Background */}
@@ -50,8 +46,8 @@ export function Logo({
           strokeLinecap="round"
           fill="none"
         />
-        {/* Accent gradient dot */}
-        <circle cx="47" cy="45" r="5" fill="url(#tx-dot-sq)" />
+        {/* Akzentpunkt */}
+        <circle cx="47" cy="45" r="5" fill="#f0b44c" />
       </svg>
     );
   }
@@ -63,12 +59,6 @@ export function Logo({
       className={cn("text-[color:var(--color-text)]", className)}
       aria-label="Tikiz"
     >
-      <defs>
-        <linearGradient id="tx-dot-full" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="var(--color-brand-400)" />
-          <stop offset="100%" stopColor="var(--color-glow-500)" />
-        </linearGradient>
-      </defs>
       {/* T */}
       <path
         d="M4 6h24M16 6v22"
@@ -114,7 +104,7 @@ export function Logo({
         fill="none"
       />
       {/* Accent dot */}
-      <circle cx="116" cy="24" r="4" fill="url(#tx-dot-full)" />
+      <circle cx="116" cy="24" r="4" fill="var(--color-brand-400)" />
     </svg>
   );
 }

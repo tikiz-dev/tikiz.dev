@@ -1,105 +1,43 @@
 import Link from "next/link";
-import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui/container";
-import { ArrowUpRight } from "lucide-react";
+import { T } from "@/components/i18n/t";
 import { NEXUS_PROFILE } from "@/lib/nexus";
+
+const LINK =
+  "text-[color:var(--color-text-muted)] underline-offset-4 transition-colors hover:text-[color:var(--color-text)] hover:underline";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer lang="en" className="relative mt-32 border-t border-white/5 pt-20 pb-10 overflow-hidden">
-      {/* Soft glow at top */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-[color:var(--color-brand-500)]/30 to-transparent"
-      />
-
+    <footer className="mt-20 border-t border-[color:var(--color-border)] py-10 text-sm">
       <Container>
-        <div className="grid gap-12 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
-          {/* Brand column */}
-          <div className="space-y-5">
-            <Logo className="h-7 w-auto" />
-            <p className="max-w-sm text-sm text-[color:var(--color-text-muted)]">
-              Free mods for PC games, in English and German. On Nexus Mods
-              as MematiX.
-            </p>
-          </div>
-
-          <FooterColumn title="Mods">
-            <FooterLink href="/#games">All games</FooterLink>
-            <FooterLink href={`${NEXUS_PROFILE}/mods`} external>
-              All mods on Nexus
-            </FooterLink>
-          </FooterColumn>
-
-          <FooterColumn title="Help">
-            <FooterLink href="/berichte">Bug reports</FooterLink>
-            <FooterLink href={NEXUS_PROFILE} external>
-              Nexus Mods
-            </FooterLink>
-          </FooterColumn>
-
-          <FooterColumn title="Rechtliches">
-            <FooterLink href="/impressum">Impressum</FooterLink>
-            <FooterLink href="/datenschutz">Datenschutz</FooterLink>
-          </FooterColumn>
-        </div>
-
-        {/* Big wordmark, decoratively oversized */}
-        <div
-          aria-hidden
-          className="mt-16 select-none overflow-hidden text-[clamp(5rem,18vw,14rem)] font-semibold leading-[0.85] tracking-[-0.05em] text-white/[0.04]"
-        >
-          TIKIZ.DEV
-        </div>
-
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/5 pt-8 text-xs text-[color:var(--color-text-subtle)] md:flex-row md:items-center">
-          <p>© {year} Tikiz. Not affiliated with the game developers.</p>
-          <p className="font-mono">
-            tikiz.dev
-          </p>
-        </div>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[color:var(--color-text-subtle)]">
+          <span>© {year} Tikiz</span>
+          <span aria-hidden>·</span>
+          <a href={NEXUS_PROFILE} target="_blank" rel="noopener noreferrer" className={LINK}>
+            <T en="MematiX on Nexus Mods" de="MematiX auf Nexus Mods" />
+          </a>
+          <span aria-hidden>·</span>
+          <Link href="/berichte" className={LINK}>
+            <T en="Bug reports" de="Fehlerberichte" />
+          </Link>
+          <span aria-hidden>·</span>
+          <Link href="/impressum" className={LINK}>
+            Impressum
+          </Link>
+          <span aria-hidden>·</span>
+          <Link href="/datenschutz" className={LINK}>
+            Datenschutz
+          </Link>
+        </p>
+        <p className="mt-2 text-[color:var(--color-text-subtle)]">
+          <T
+            en="Not affiliated with the game developers."
+            de="Nicht verbunden mit den Spieleentwicklern."
+          />
+        </p>
       </Container>
     </footer>
-  );
-}
-
-function FooterColumn({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <p className="eyebrow mb-4">{title}</p>
-      <ul className="space-y-2.5">{children}</ul>
-    </div>
-  );
-}
-
-function FooterLink({
-  href,
-  children,
-  external = false,
-}: {
-  href: string;
-  children: React.ReactNode;
-  external?: boolean;
-}) {
-  return (
-    <li>
-      <Link
-        href={href}
-        className="group inline-flex items-center gap-1 text-sm text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] transition-colors"
-      >
-        {children}
-        {external ? (
-          <ArrowUpRight className="size-3 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        ) : null}
-      </Link>
-    </li>
   );
 }

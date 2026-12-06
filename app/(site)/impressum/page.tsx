@@ -11,11 +11,7 @@ export const metadata: Metadata = {
 
 export default function ImpressumPage() {
   return (
-    <LegalShell
-      eyebrow="Rechtliches"
-      title="Impressum"
-      lastUpdated="Dezember 2026"
-    >
+    <LegalShell title="Impressum" updated="Stand: Dezember 2026">
       <h2>Angaben gemäß § 5 DDG</h2>
       <p>
         {COMPANY.legalName}
