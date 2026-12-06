@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { T } from "@/components/i18n/t";
 import { ExternalLink } from "@/components/home/external-link";
+import { GameCover } from "@/components/home/game-cover";
 import { GameMeta } from "@/components/home/game-meta";
 import { SuggestForm } from "@/components/home/suggest-form";
 import { getGames, totalMods, type Game } from "@/lib/games";
@@ -143,29 +143,9 @@ export default async function Home() {
 
 function GameRow({ game, mods }: { game: Game; mods: ModEntry[] }) {
   const count = mods.length || game.modCount || 0;
-  const cover = mods.find((m) => m.imageUrl);
   return (
-    <li id={game.slug} className="grid scroll-mt-20 gap-6 py-10 md:grid-cols-[minmax(0,200px)_minmax(0,1fr)] md:gap-8">
-      {cover?.imageUrl ? (
-        <Link
-          href={`/games/${game.slug}`}
-          tabIndex={-1}
-          aria-hidden
-          className="block max-w-[240px] overflow-hidden rounded-[6px] md:max-w-none"
-        >
-          <Image
-            src={cover.imageUrl}
-            alt=""
-            width={960}
-            height={540}
-            unoptimized
-            loading="lazy"
-            className="aspect-video h-auto w-full object-cover"
-          />
-        </Link>
-      ) : (
-        <div aria-hidden className="hidden md:block" />
-      )}
+    <li id={game.slug} className="grid scroll-mt-20 gap-6 py-10 md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] md:gap-8">
+      <GameCover game={game} mods={mods} href={mods.length > 0 ? `/games/${game.slug}` : undefined} />
       <div>
         <h3 className="display-3">
           {mods.length > 0 ? (

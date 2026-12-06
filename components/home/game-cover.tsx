@@ -1,0 +1,44 @@
+import Image from "next/image";
+import Link from "next/link";
+import { T } from "@/components/i18n/t";
+import { gameImageUrl, type Game } from "@/lib/games";
+import type { ModEntry } from "@/lib/mods-data";
+
+/**
+ * Bild eines Spiels: das Steam-Titelbild ganz (mit Logo, nicht zugeschnitten), sonst das erste Mod-Bild in 16:9.
+ */
+export function GameCover({ game, mods, href }: { game: Game; mods: ModEntry[]; href?: string }) {
+  const steam = gameImageUrl(game);
+  const modImage = mods.find((m) => m.imageUrl)?.imageUrl ?? null;
+  const src = steam ?? modImage;
+  if (!src) return null;
+
+  const image = (
+    <Image
+      src={src}
+      alt=""
+      width={steam ? 460 : 960}
+      height={steam ? 215 : 540}
+      unoptimized
+      loading="lazy"
+      className={steam ? "h-auto w-full rounded-[6px]" : "aspect-video h-auto w-full rounded-[6px] object-cover"}
+    />
+  );
+
+  return (
+    <figure className="max-w-[320px]">
+      {href ? (
+        <Link href={href} tabIndex={-1} aria-hidden className="block">
+          {image}
+        </Link>
+      ) : (
+        image
+      )}
+      {steam && (
+        <figcaption className="mt-1.5 text-xs text-[color:var(--color-text-subtle)]">
+          <T en="Image: Steam" de="Bild: Steam" />
+        </figcaption>
+      )}
+    </figure>
+  );
+}

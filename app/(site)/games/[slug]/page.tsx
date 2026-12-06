@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/container";
 import { T } from "@/components/i18n/t";
 import { ExternalLink } from "@/components/home/external-link";
+import { GameCover } from "@/components/home/game-cover";
 import { GameMeta } from "@/components/home/game-meta";
 import { ModRow } from "@/components/home/mod-row";
 import { getGames } from "@/lib/games";
@@ -44,7 +45,10 @@ export default async function GamePage({ params }: Props) {
             <T en="← All games" de="← Alle Spiele" />
           </Link>
         </p>
-        <h1 className="display-1 mt-4">{game.title}</h1>
+        <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:items-start">
+          <h1 className="display-1">{game.title}</h1>
+          <GameCover game={game} mods={[]} />
+        </div>
         <div className="mt-3">
           <GameMeta game={game} count={mods.length || game.modCount || 0} />
         </div>

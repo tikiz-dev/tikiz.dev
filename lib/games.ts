@@ -7,7 +7,8 @@ import fallback from "./games-fallback.json";
  * Ist die Datei nicht erreichbar oder ungültig, gilt die eingebaute Ersatzliste games-fallback.json.
  */
 
-export const GAMES_URL = "https://raw.githubusercontent.com/tikiz-dev/tikiz-mods-site/main/games.json";
+const REPO_RAW = "https://raw.githubusercontent.com/tikiz-dev/tikiz-mods-site/main";
+export const GAMES_URL = `${REPO_RAW}/games.json`;
 export const GAMES_REVALIDATE_SECONDS = 3600;
 const FETCH_TIMEOUT_MS = 5000;
 
@@ -24,6 +25,11 @@ const gameSchema = z.object({
   requires: z.string().trim().max(60).optional(),
   summary: z.string().trim().max(200).optional(),
   summaryDe: z.string().trim().max(200).optional(),
+  /** Steam-Titelbild des Spiels, images/<slug>/<datei>.webp, wird ganz gezeigt (nicht zugeschnitten). */
+  image: z
+    .string()
+    .regex(/^images\/[a-z0-9-]{2,40}\/[a-z0-9-]{2,60}\.webp$/)
+    .optional(),
 });
 
 export type Game = z.infer<typeof gameSchema>;
@@ -57,6 +63,12 @@ export async function getGames(): Promise<Game[]> {
   } catch {
     return FALLBACK_GAMES;
   }
+}
+
+/** Adresse des Spielbilds, nur aus dem eigenen Ordner des Spiels. */
+export function gameImageUrl(game: Game): string | null {
+  if (!game.image?.startsWith(`images/${game.slug}/`)) return null;
+  return `${REPO_RAW}/${game.image}`;
 }
 
 export function totalMods(games: Game[]): number {
