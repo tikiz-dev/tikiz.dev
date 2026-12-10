@@ -4,8 +4,8 @@ import { LangToggle } from "@/components/i18n/lang-toggle";
 import { T } from "@/components/i18n/t";
 
 const NAV = [
-  { en: "Games", de: "Spiele", href: "/#games", mobile: true },
-  { en: "Suggest a game", de: "Spiel vorschlagen", href: "/#suggest", mobile: false },
+  { en: "Mods", de: "Mods", href: "/#mods", mobile: true },
+  { en: "Apps", de: "Apps", href: "/#apps", mobile: true },
   { en: "Bug reports", de: "Fehlerberichte", href: "/berichte", mobile: true },
 ];
 

@@ -32,6 +32,26 @@ export default function BerichtePage() {
           report. It only does this after your click. It never sends anything on its own.
         </p>
 
+        <h2>How to report</h2>
+        <ol>
+          <li>
+            In the PC Store Together mods, open <strong>Settings › Tikiz-Mods › Report a problem</strong>.
+          </li>
+          <li>Tick the mods that are affected and click “Next”.</li>
+          <li>
+            Choose bug or suggestion, write a title and a description and click “Send”. A name, for
+            example your Nexus name, is optional.
+          </li>
+          <li>
+            You see a short code. Mention it if you comment on Nexus, then I know which report is
+            yours.
+          </li>
+        </ol>
+        <p>
+          TCG Card Shop Simulator and Schedule I have no report button yet. Please leave a comment on
+          the mod&apos;s Nexus page.
+        </p>
+
         <h2>What is sent</h2>
         <ul>
           <li>
@@ -97,6 +117,26 @@ export default function BerichtePage() {
         <p>
           Wenn du in einer Tikiz-Mod auf <strong>„Problem melden“</strong> klickst, schickt die Mod
           mir einen Fehlerbericht. Das passiert nur nach deinem Klick, nie von selbst.
+        </p>
+
+        <h2>So meldest du</h2>
+        <ol>
+          <li>
+            Öffne in den PC-Store-Together-Mods <strong>Settings › Tikiz-Mods › Report a problem</strong>.
+          </li>
+          <li>Hak die betroffenen Mods an und klick auf „Next“.</li>
+          <li>
+            Wähl Fehler oder Vorschlag, schreib Titel und Beschreibung und klick auf „Send“. Einen
+            Namen, zum Beispiel deinen Nexus-Namen, gibst du nur an, wenn du willst.
+          </li>
+          <li>
+            Du siehst einen kurzen Code. Nenn ihn, wenn du auf Nexus kommentierst, dann weiß ich,
+            welcher Bericht deiner ist.
+          </li>
+        </ol>
+        <p>
+          TCG Card Shop Simulator und Schedule I haben noch keinen Meldeknopf. Schreib dort bitte
+          einen Kommentar auf die Nexus-Seite der Mod.
         </p>
 
         <h2>Was gesendet wird</h2>

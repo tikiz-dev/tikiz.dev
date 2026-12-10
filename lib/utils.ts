@@ -11,12 +11,12 @@ export function cn(...inputs: ClassValue[]) {
 
 export const SITE = {
   name: "Tikiz",
-  tagline: "Mods für PC-Spiele",
-  taglineEn: "Mods for PC games",
+  tagline: "Mods und Apps",
+  taglineEn: "Mods and apps",
   description:
-    "Kostenlose Mods von Tikiz für PC Store Together, TCG Card Shop Simulator und Schedule I. Auf Nexus Mods als MematiX.",
+    "Kleine Mods für PC-Spiele und eigene Apps von Tikiz. Alle Mods kostenlos auf Nexus Mods als MematiX.",
   descriptionEn:
-    "Free mods by Tikiz for PC Store Together, TCG Card Shop Simulator and Schedule I. On Nexus Mods as MematiX.",
+    "Small mods for PC games and my own apps by Tikiz. All mods are free on Nexus Mods as MematiX.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://tikiz.dev",
   social: {
     github: "https://github.com/",

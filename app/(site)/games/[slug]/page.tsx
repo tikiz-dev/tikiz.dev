@@ -41,8 +41,8 @@ export default async function GamePage({ params }: Props) {
     <section className="pt-28 pb-10 sm:pt-32">
       <Container>
         <p className="text-sm">
-          <Link href="/#games" className="text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]">
-            <T en="← All games" de="← Alle Spiele" />
+          <Link href="/#mods" className="text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]">
+            <T en="← All mods" de="← Alle Mods" />
           </Link>
         </p>
         <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:items-start">

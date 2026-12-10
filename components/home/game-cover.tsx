@@ -6,12 +6,23 @@ import type { ModEntry } from "@/lib/mods-data";
 
 /**
  * Bild eines Spiels: das Steam-Titelbild ganz (mit Logo, nicht zugeschnitten), sonst das erste Mod-Bild in 16:9.
+ * `compact`: nur das Bild, ohne Link und Bildnachweis (für Zeilen, die selbst ein Link sind).
  */
-export function GameCover({ game, mods, href }: { game: Game; mods: ModEntry[]; href?: string }) {
+export function GameCover({
+  game,
+  mods,
+  href,
+  compact = false,
+}: {
+  game: Game;
+  mods: ModEntry[];
+  href?: string;
+  compact?: boolean;
+}) {
   const steam = gameImageUrl(game);
   const modImage = mods.find((m) => m.imageUrl)?.imageUrl ?? null;
   const src = steam ?? modImage;
-  if (!src) return null;
+  if (!src) return compact ? <span aria-hidden /> : null;
 
   const image = (
     <Image
@@ -20,10 +31,12 @@ export function GameCover({ game, mods, href }: { game: Game; mods: ModEntry[]; 
       width={steam ? 460 : 960}
       height={steam ? 215 : 540}
       loading="lazy"
-      sizes="(min-width: 768px) 280px, 320px"
-      className={steam ? "h-auto w-full rounded-[6px]" : "aspect-video h-auto w-full rounded-[6px] object-cover"}
+      sizes={compact ? "(min-width: 640px) 160px, 96px" : "(min-width: 768px) 280px, 320px"}
+      className={steam ? "h-auto w-full rounded-[4px]" : "aspect-video h-auto w-full rounded-[4px] object-cover"}
     />
   );
+
+  if (compact) return image;
 
   return (
     <figure className="max-w-[320px]">
