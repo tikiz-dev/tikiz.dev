@@ -26,8 +26,8 @@ export const SITE = {
 
 /**
  * Betreiber von tikiz.dev: eine Privatperson. Angaben nach § 18 Abs. 1 MStV.
- * `email` ist absichtlich leer, bis Özgür die Adresse festlegt. Impressum und Datenschutz zeigen
- * dann automatisch eine E-Mail-Zeile.
+ * `email` ist Özgürs private Adresse (festgelegt 10.12.2026). Ist sie leer, blenden Impressum und
+ * Datenschutz die E-Mail-Zeilen aus.
  */
 export const OPERATOR: {
   name: string;
@@ -42,5 +42,5 @@ export const OPERATOR: {
   zip: "31785",
   city: "Hameln",
   country: "Deutschland",
-  email: null,
+  email: "o.tikiz92@gmail.com",
 };

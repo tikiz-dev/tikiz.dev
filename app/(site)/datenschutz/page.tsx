@@ -183,7 +183,7 @@ export default function DatenschutzPage() {
           Dann verarbeite ich diese Daten nicht mehr, es sei denn, es gibt zwingende schutzwürdige
           Gründe, die Ihre Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung,
           Ausübung oder Verteidigung von Rechtsansprüchen. Für den Widerspruch genügt eine formlose
-          Nachricht an die oben genannte Anschrift.
+          Nachricht an die oben genannte Anschrift{OPERATOR.email ? " oder E-Mail-Adresse" : ""}.
         </strong>
       </p>
 
