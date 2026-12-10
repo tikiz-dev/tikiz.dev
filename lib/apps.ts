@@ -19,10 +19,19 @@ export type AppEntry = {
 
 export const APPS: AppEntry[] = [
   {
-    slug: "arbeitsbrett",
-    name: "Arbeitsbrett",
+    slug: "dossi",
+    name: "Dossi",
     summaryEn: "A Mac app that collects everything on one topic on a single board: files, images and cards.",
     summaryDe: "Mac-App, die alles zu einem Thema auf einem Brett sammelt: Dateien, Bilder und Karten.",
+    status: "in-progress",
+  },
+  {
+    slug: "raumo",
+    name: "Raumo",
+    summaryEn:
+      "An iPhone app that measures rooms with the LiDAR sensor and turns them into floor plans and measurement reports.",
+    summaryDe:
+      "iPhone-App, die Räume mit dem LiDAR-Sensor vermisst und daraus Grundrisse und Aufmaße erstellt.",
     status: "in-progress",
   },
 ];
