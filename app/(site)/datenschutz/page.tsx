@@ -35,8 +35,7 @@ export default function DatenschutzPage() {
         <ContactLine />
       </p>
       <p>
-        Ich betreibe diese Website als Privatperson und ohne Gewinnabsicht. Sie gehört zu keinem
-        Unternehmen.
+        Ich betreibe diese Website als Privatperson. Sie gehört zu keinem Unternehmen.
       </p>
 
       <h2>2. Allgemeines</h2>

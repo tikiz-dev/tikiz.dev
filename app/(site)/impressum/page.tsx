@@ -32,7 +32,7 @@ export default function ImpressumPage() {
         </>
       )}
 
-      <p>Private Seite ohne Gewinnabsicht. Keine Verbindung zu einem Unternehmen.</p>
+      <p>Private Seite. Keine Verbindung zu einem Unternehmen.</p>
 
       <h2>Haftung für Inhalte</h2>
       <p>

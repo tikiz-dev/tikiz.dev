@@ -25,7 +25,7 @@ export const SITE = {
 } as const;
 
 /**
- * Betreiber von tikiz.dev: eine Privatperson, ohne Gewinnabsicht. Angaben nach § 18 Abs. 1 MStV.
+ * Betreiber von tikiz.dev: eine Privatperson. Angaben nach § 18 Abs. 1 MStV.
  * `email` ist absichtlich leer, bis Özgür die Adresse festlegt. Impressum und Datenschutz zeigen
  * dann automatisch eine E-Mail-Zeile.
  */
