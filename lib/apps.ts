@@ -21,17 +21,19 @@ export const APPS: AppEntry[] = [
   {
     slug: "dossi",
     name: "Dossi",
-    summaryEn: "A Mac app that collects everything on one topic on a single board: files, images and cards.",
-    summaryDe: "Mac-App, die alles zu einem Thema auf einem Brett sammelt: Dateien, Bilder und Karten.",
+    summaryEn:
+      "A free canvas for everything on one topic: PDFs, images, documents, spreadsheets, audio and video, plus notes and to-dos. Your files stay where they are, and Dossi finds them even after you move them.",
+    summaryDe:
+      "Eine freie Fläche für alles zu einem Thema: PDFs, Bilder, Dokumente, Tabellen, Audio und Video, dazu Notizen und Aufgaben. Deine Dateien bleiben, wo sie sind, und Dossi findet sie auch nach dem Verschieben wieder.",
     status: "in-progress",
   },
   {
     slug: "raumo",
     name: "Raumo",
     summaryEn:
-      "An iPhone app that measures rooms with the LiDAR sensor and turns them into floor plans and measurement reports.",
+      "Measures rooms with the LiDAR sensor, even across several floors. AI recognizes windows, doors and furnishings and turns them into a floor plan, 3D view, areas and a finished PDF. No account, no cloud.",
     summaryDe:
-      "iPhone-App, die Räume mit dem LiDAR-Sensor vermisst und daraus Grundrisse und Aufmaße erstellt.",
+      "Vermisst Räume mit dem LiDAR-Sensor, auch über mehrere Etagen. Eine KI erkennt Fenster, Türen und Einrichtung, daraus entstehen Grundriss, 3D-Ansicht, Flächen und ein fertiges PDF. Kein Konto, keine Cloud.",
     status: "in-progress",
   },
 ];
