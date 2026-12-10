@@ -31,8 +31,8 @@ export function ModRow({
           alt=""
           width={960}
           height={540}
-          unoptimized
           loading={eager ? "eager" : "lazy"}
+          sizes="(min-width: 640px) 200px, 100vw"
           className="aspect-video h-auto w-full object-cover"
         />
       </a>

@@ -19,8 +19,8 @@ export function GameCover({ game, mods, href }: { game: Game; mods: ModEntry[]; 
       alt=""
       width={steam ? 460 : 960}
       height={steam ? 215 : 540}
-      unoptimized
       loading="lazy"
+      sizes="(min-width: 768px) 280px, 320px"
       className={steam ? "h-auto w-full rounded-[6px]" : "aspect-video h-auto w-full rounded-[6px] object-cover"}
     />
   );
