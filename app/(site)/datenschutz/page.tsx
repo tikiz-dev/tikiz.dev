@@ -153,8 +153,7 @@ export default function DatenschutzPage() {
       <p>
         <strong>Speicherort und Empfänger:</strong> dasselbe private Repository bei GitHub, Inc.
         (USA) wie die Fehlerberichte (Abschnitt 7). GitHub benachrichtigt mich über neue Nachrichten.
-        Die Benachrichtigung enthält nur einen Code und das Thema, nicht Ihre Angaben. Zum Lesen und
-        Ordnen nutze ich den KI-Assistenten Claude der Anthropic PBC (USA).
+        Die Benachrichtigung enthält nur einen Code und das Thema, nicht Ihre Angaben.
       </p>
       <p>
         <strong>Speicherdauer:</strong> Jede Nachricht wird nach 90 Tagen automatisch gelöscht, auf
