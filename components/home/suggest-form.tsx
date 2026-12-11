@@ -58,7 +58,7 @@ type State =
   | { status: "done"; code: string }
   | { status: "error"; message: string };
 
-const FIELD =
+export const FIELD =
   "mt-2 w-full rounded-[6px] border border-[color:var(--color-border-strong)] bg-[color:var(--color-surface-raised)] px-4 py-3 text-[15px] text-[color:var(--color-text)] " +
   "placeholder:text-[color:var(--color-text-subtle)] transition-colors focus:border-[color:var(--color-brand-400)] focus:outline-none";
 

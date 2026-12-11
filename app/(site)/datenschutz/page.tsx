@@ -136,9 +136,34 @@ export default function DatenschutzPage() {
         Wunsch früher. Dazu genügt der Code, den der Spieler nach dem Senden erhält.
       </p>
 
+      <h2 id="kontaktformular">8. Kontaktformular</h2>
+      <p>
+        Über das Formular „Kontakt“ auf der Startseite können Sie mir eine Nachricht schreiben.
+      </p>
+      <p>
+        <strong>Verarbeitete Daten:</strong> Ihre E-Mail-Adresse und Ihre Nachricht, freiwillig ein
+        Name und ein Thema aus einer festen Auswahl, dazu die Sprache der Seite und der Zeitpunkt. Die
+        IP-Adresse wird dafür nicht verwendet.
+      </p>
+      <p>
+        <strong>Zweck und Rechtsgrundlage:</strong> Ihre Nachricht lesen und beantworten. Art. 6 Abs.
+        1 lit. f DSGVO, mein berechtigtes Interesse ist, Anfragen zu beantworten. Geht es um einen
+        Vertrag mit Ihnen, ist Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage.
+      </p>
+      <p>
+        <strong>Speicherort und Empfänger:</strong> dasselbe private Repository bei GitHub, Inc.
+        (USA) wie die Fehlerberichte (Abschnitt 7). GitHub benachrichtigt mich über neue Nachrichten.
+        Die Benachrichtigung enthält nur einen Code und das Thema, nicht Ihre Angaben. Zum Lesen und
+        Ordnen nutze ich den KI-Assistenten Claude der Anthropic PBC (USA).
+      </p>
+      <p>
+        <strong>Speicherdauer:</strong> Jede Nachricht wird nach 90 Tagen automatisch gelöscht, auf
+        Wunsch früher.{OPERATOR.email ? " Antworte ich Ihnen per E-Mail, gilt für diesen Schriftwechsel Abschnitt 9." : ""}
+      </p>
+
       {OPERATOR.email && (
         <>
-          <h2>8. Kontakt per E-Mail</h2>
+          <h2>9. Kontakt per E-Mail</h2>
           <p>
             Schreiben Sie mir eine E-Mail, speichere ich die Angaben, um die Anfrage zu beantworten.
             Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die E-Mail lösche ich, sobald die Anfrage
@@ -147,20 +172,20 @@ export default function DatenschutzPage() {
         </>
       )}
 
-      <h2>{OPERATOR.email ? "9" : "8"}. Cookies und lokale Speicherung</h2>
+      <h2>{OPERATOR.email ? "10" : "9"}. Cookies und lokale Speicherung</h2>
       <p>
         Die Website setzt keine Cookies. Die gewählte Sprache speichert Ihr Browser lokal
         (localStorage). Diese Angabe verlässt Ihr Gerät nicht. Eine Einwilligung ist dafür nicht
         nötig, weil die Speicherung nur die von Ihnen gewählte Einstellung festhält.
       </p>
 
-      <h2>{OPERATOR.email ? "10" : "9"}. Schriftarten</h2>
+      <h2>{OPERATOR.email ? "11" : "10"}. Schriftarten</h2>
       <p>
         Die Schriftarten liegen auf dem Server dieser Website. Es gibt keine Verbindung zu externen
         Schriftarten-Anbietern wie Google Fonts.
       </p>
 
-      <h2>{OPERATOR.email ? "11" : "10"}. Ihre Rechte</h2>
+      <h2>{OPERATOR.email ? "12" : "11"}. Ihre Rechte</h2>
       <p>Sie haben mir gegenüber folgende Rechte zu Ihren personenbezogenen Daten:</p>
       <ul>
         <li>Auskunft (Art. 15 DSGVO)</li>
@@ -187,13 +212,13 @@ export default function DatenschutzPage() {
         </strong>
       </p>
 
-      <h2>{OPERATOR.email ? "12" : "11"}. Beschwerde bei der Aufsichtsbehörde</h2>
+      <h2>{OPERATOR.email ? "13" : "12"}. Beschwerde bei der Aufsichtsbehörde</h2>
       <p>
         Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Zuständig ist die
         Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.
       </p>
 
-      <h2>{OPERATOR.email ? "13" : "12"}. Änderungen</h2>
+      <h2>{OPERATOR.email ? "14" : "13"}. Änderungen</h2>
       <p>
         Diese Datenschutzerklärung hat den Stand Dezember 2026. Ändert sich die Website oder die
         Rechtslage, passe ich sie an.

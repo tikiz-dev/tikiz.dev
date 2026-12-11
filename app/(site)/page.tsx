@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { T } from "@/components/i18n/t";
 import { AppCard } from "@/components/home/app-card";
+import { ContactForm } from "@/components/home/contact-form";
 import { ExternalLink } from "@/components/home/external-link";
 import { GameCover } from "@/components/home/game-cover";
 import { SuggestForm } from "@/components/home/suggest-form";
@@ -74,19 +75,6 @@ export default async function Home() {
         </Container>
       </section>
 
-      <section id="apps" aria-labelledby="apps-title" className="scroll-mt-20 py-12 sm:py-16">
-        <Container>
-          <h2 id="apps-title" className="text-2xl font-semibold">
-            Apps
-          </h2>
-          <ul className="mt-6 grid gap-5 md:grid-cols-2">
-            {APPS.map((app) => (
-              <AppCard key={app.slug} app={app} />
-            ))}
-          </ul>
-        </Container>
-      </section>
-
       <section id="suggest" aria-labelledby="suggest-title" className="scroll-mt-20 py-16 sm:py-20">
         <Container>
           <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
@@ -102,6 +90,39 @@ export default async function Home() {
               </p>
             </div>
             <SuggestForm />
+          </div>
+        </Container>
+      </section>
+
+      <section id="apps" aria-labelledby="apps-title" className="scroll-mt-20 py-12 sm:py-16">
+        <Container>
+          <h2 id="apps-title" className="text-2xl font-semibold">
+            Apps
+          </h2>
+          <ul className="mt-6 grid gap-5 md:grid-cols-2">
+            {APPS.map((app) => (
+              <AppCard key={app.slug} app={app} />
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+
+      <section id="kontakt" aria-labelledby="kontakt-title" className="scroll-mt-20 border-t border-[color:var(--color-border)] py-16 sm:py-20">
+        <Container>
+          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+            <div>
+              <h2 id="kontakt-title" className="text-2xl font-semibold">
+                <T en="Contact" de="Kontakt" />
+              </h2>
+              <p className="mt-4 max-w-md leading-relaxed text-[color:var(--color-text-muted)]">
+                <T
+                  en="Got a question, a wish or an idea? Or did you build something yourself and want me to take a look? Write to me. I read every message. I can't promise anything."
+                  de="Du hast eine Frage, einen Wunsch oder eine Idee? Oder hast du selbst etwas gebaut und willst, dass ich es mir ansehe? Schreib mir. Ich lese jede Nachricht. Versprechen kann ich nichts."
+                />
+              </p>
+            </div>
+            <ContactForm />
           </div>
         </Container>
       </section>

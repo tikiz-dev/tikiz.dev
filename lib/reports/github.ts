@@ -51,11 +51,13 @@ async function gh<T>(cfg: GitHubConfig, path: string, body: unknown): Promise<T>
  * eingerichtet ist. Die GitHub-Suche hinkt einige Sekunden hinterher, für eine Obergrenze reicht das.
  */
 export const SUGGESTION_LABEL = "game-suggestion";
+/** Nachrichten aus dem Kontaktformular, zählen ebenfalls nicht zu den Berichten. */
+export const CONTACT_LABEL = "contact";
 
 export async function countReportsToday(
   cfg: GitHubConfig,
   now: Date = new Date(),
-  filter: string = `-label:${SUGGESTION_LABEL}`,
+  filter: string = `-label:${SUGGESTION_LABEL} -label:${CONTACT_LABEL}`,
 ): Promise<number> {
   const day = now.toISOString().slice(0, 10);
   const q = encodeURIComponent(`repo:${cfg.repo} is:issue created:>=${day} ${filter}`);

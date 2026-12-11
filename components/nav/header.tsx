@@ -7,6 +7,7 @@ const NAV = [
   { en: "Mods", de: "Mods", href: "/#mods", mobile: true },
   { en: "Apps", de: "Apps", href: "/#apps", mobile: true },
   { en: "Bug reports", de: "Fehlerberichte", href: "/berichte", mobile: true },
+  { en: "Contact", de: "Kontakt", href: "/#kontakt", mobile: false },
 ];
 
 /** Feste Kopfzeile mit einfarbigem Hintergrund. Auf dem Handy dieselben Links als Text, ohne Menü. */
