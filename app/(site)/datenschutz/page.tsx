@@ -127,9 +127,9 @@ export default function DatenschutzPage() {
       </p>
       <p>
         <strong>Speicherort und Empfänger:</strong> Die Berichte liegen in einem privaten, nicht
-        öffentlich abrufbaren Repository bei GitHub, Inc. (USA). Zur Auswertung nutze ich den
-        KI-Assistenten Claude der Anthropic PBC (USA). Die IP-Adresse des Spielers wird für die
-        Berichte nicht verwendet.
+        öffentlich abrufbaren Repository bei GitHub, Inc. (USA). Zur Auswertung nutze ich einen
+        IT-Dienstleister in den USA. Die IP-Adresse des Spielers wird für die Berichte nicht
+        verwendet.
       </p>
       <p>
         <strong>Speicherdauer:</strong> Jeder Bericht wird nach 90 Tagen automatisch gelöscht, auf

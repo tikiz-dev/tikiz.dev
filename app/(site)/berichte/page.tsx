@@ -84,7 +84,7 @@ export default function BerichtePage() {
         <h2>Who reads it</h2>
         <p>
           Only me. Reports are stored privately. Nobody else can open them, not even with the code.
-          An AI assistant (Claude by Anthropic) helps me analyse the reports.
+          An IT service provider helps me analyse the reports.
         </p>
 
         <h2>How long</h2>
@@ -174,7 +174,7 @@ export default function BerichtePage() {
         <h2>Wer ihn liest</h2>
         <p>
           Nur ich. Die Berichte liegen privat. Niemand sonst kann sie öffnen, auch nicht mit dem
-          Code. Ein KI-Assistent (Claude von Anthropic) hilft mir bei der Auswertung.
+          Code. Bei der Auswertung hilft mir ein IT-Dienstleister.
         </p>
 
         <h2>Wie lange</h2>
